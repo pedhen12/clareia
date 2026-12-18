@@ -103,7 +103,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Análise Sintática",
     tipo: "videoaula",
     descricao: "Como fazer análise sintática para vestibulares",
-    videoId: "QCJ_G6_jAus",
+    videoId: "-abox38sFJA",
     duracao: 15,
   },
   {
@@ -113,7 +113,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Concordância Verbal e Nominal",
     tipo: "videoaula",
     descricao: "Regras de concordância para vestibular",
-    videoId: "FzSsVDKgaXY",
+    videoId: "e1sCHkszCzo",
     duracao: 12,
   },
   {
@@ -123,7 +123,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Regência Verbal",
     tipo: "videoaula",
     descricao: "Principais regências verbais",
-    videoId: "qk7_8CqUVgE",
+    videoId: "kYlYexXkskI",
     duracao: 14,
   },
   {
@@ -133,7 +133,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Crase para Vestibular",
     tipo: "videoaula",
     descricao: "Casos obrigatórios, facultativos e proibidos em provas.",
-    videoId: "fRBCpBQIO5A",
+    videoId: "j31qlLN1Wig",
     duracao: 15,
   },
   {
@@ -143,7 +143,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Figuras de Linguagem",
     tipo: "videoaula",
     descricao: "Metáfora, metonímia, ironia e outras figuras cobradas em literatura.",
-    videoId: "MJOCBHvE52g",
+    videoId: "4GJ1O1aDu50",
     duracao: 14,
   },
   
@@ -155,7 +155,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Função Quadrática",
     tipo: "videoaula",
     descricao: "Parábolas e resolução de equações do 2º grau",
-    videoId: "NPUPQ8VaZ8E",
+    videoId: "mX3Xeq4QEyQ",
     duracao: 20,
   },
   {
@@ -175,7 +175,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Regra de Três",
     tipo: "videoaula",
     descricao: "Simples e composta",
-    videoId: "-3z9VTnWZ4Q",
+    videoId: "XTwH3KKgCrs",
     duracao: 16,
   },
   {
@@ -185,7 +185,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Geometria Analítica",
     tipo: "videoaula",
     descricao: "Reta, circunferência e distâncias no plano cartesiano.",
-    videoId: "GgAo7EqFX9Y",
+    videoId: "EdM5qFTQvhY",
     duracao: 22,
   },
   {
@@ -195,7 +195,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Probabilidade e Análise Combinatória",
     tipo: "videoaula",
     descricao: "Contagem, arranjo, combinação e probabilidade condicional.",
-    videoId: "Voaseu31krA",
+    videoId: "SdYseBwRe6k",
     duracao: 24,
   },
   
@@ -208,7 +208,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Redação ENEM - Estrutura",
     tipo: "videoaula",
     descricao: "Como estruturar uma redação nota 1000",
-    videoId: "1vEtlxjv7fk",
+    videoId: "lqQho-pwqco",
     duracao: 20,
   },
   {
@@ -218,7 +218,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Argumentação na Redação",
     tipo: "videoaula",
     descricao: "Como criar bons argumentos",
-    videoId: "A-uzDgAIO5k",
+    videoId: "RKL2LboHz48",
     duracao: 18,
   },
   {
@@ -228,7 +228,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Proposta de Intervenção",
     tipo: "videoaula",
     descricao: "Como fazer uma proposta nota 1000",
-    videoId: "DM9uOh3kbzE",
+    videoId: "1mlMoLJpZmM",
     duracao: 16,
   },
   
@@ -241,7 +241,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Porcentagem e Matemática Financeira",
     tipo: "videoaula",
     descricao: "TOP 1 no ENEM! 8-10 questões por prova. Juros, descontos, acréscimos.",
-    videoId: "-q-nHpRHeOw",
+    videoId: "JKwkR-caXSw",
     duracao: 14,
   },
   {
@@ -251,7 +251,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Geometria Plana - Áreas e Perímetros",
     tipo: "videoaula",
     descricao: "TOP 2 no ENEM! 6-8 questões. Triângulos, quadrados, círculos, trapézios.",
-    videoId: "1SDx6I8G114",
+    videoId: "k3nn04tnInA",
     duracao: 16,
   },
   {
@@ -261,7 +261,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Análise de Gráficos e Tabelas",
     tipo: "videoaula",
     descricao: "TOP 3 no ENEM! 5-7 questões. Interpretação de dados estatísticos.",
-    videoId: "6gpZKL3fvEA",
+    videoId: "UrI5j5Bkmc8",
     duracao: 12,
   },
   {
@@ -271,7 +271,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Regra de Três e Proporção",
     tipo: "videoaula",
     descricao: "TOP 4 no ENEM! 5-6 questões. Simples, composta, grandezas proporcionais.",
-    videoId: "bQUbFCnXA-I",
+    videoId: "C_j6K8-zZGM",
     duracao: 15,
   },
   // 🟡 PRIORIDADE MÉDIA (11-16 questões)
@@ -282,7 +282,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Funções de 1º e 2º Grau",
     tipo: "videoaula",
     descricao: "4-6 questões. Função afim, quadrática, gráficos.",
-    videoId: "NPUPQ8VaZ8E",
+    videoId: "tfm9kUrO5GI",
     duracao: 18,
   },
   {
@@ -292,7 +292,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Geometria Espacial - Volumes",
     tipo: "videoaula",
     descricao: "4-5 questões. Cubo, paralelepípedo, cilindro, cone, pirâmide.",
-    videoId: "J91pp9WL77s",
+    videoId: "h_8PFcZI0XE",
     duracao: 16,
   },
   {
@@ -313,7 +313,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Probabilidade",
     tipo: "videoaula",
     descricao: "3-4 questões. Eventos simples e compostos.",
-    videoId: "-q-nHpRHeOw",
+    videoId: "iNCkGogNtKI",
     duracao: 12,
   },
   {
@@ -323,7 +323,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Trigonometria Básica",
     tipo: "videoaula",
     descricao: "2-3 questões. Seno, cosseno, tangente, círculo trigonométrico.",
-    videoId: "1SDx6I8G114",
+    videoId: "dId25BOgIjg",
     duracao: 15,
   },
   {
@@ -333,7 +333,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Análise Combinatória",
     tipo: "videoaula",
     descricao: "2-3 questões. Permutação, arranjo, combinação.",
-    videoId: "6gpZKL3fvEA",
+    videoId: "iOYvp-Hfmyw",
     duracao: 13,
   },
   
@@ -346,7 +346,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Interpretação de Texto",
     tipo: "videoaula",
     descricao: "TOP 1 no ENEM! 15-20 questões por prova (33% do Português!). Compreensão global, inferências, contexto.",
-    videoId: "QCJ_G6_jAus",
+    videoId: "lkRTsEnv3YI",
     duracao: 18,
   },
   {
@@ -356,7 +356,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Gêneros Textuais",
     tipo: "videoaula",
     descricao: "TOP 2! 5-7 questões. Notícia, crônica, conto, poema, charge, tirinha, anúncio publicitário.",
-    videoId: "FzSsVDKgaXY",
+    videoId: "Ucjv4LT8CSg",
     duracao: 16,
   },
   {
@@ -366,7 +366,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Figuras de Linguagem",
     tipo: "videoaula",
     descricao: "TOP 3! 4-5 questões. Metáfora, comparação, ironia, antítese, hipérbole, eufemismo.",
-    videoId: "qk7_8CqUVgE",
+    videoId: "mh1rtOcHkNI",
     duracao: 15,
   },
   // 🟡 PRIORIDADE MÉDIA (9-13 questões)
@@ -377,7 +377,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Funções da Linguagem",
     tipo: "videoaula",
     descricao: "3-4 questões. Referencial, emotiva, conativa, fática, metalinguística, poética.",
-    videoId: "1vEtlxjv7fk",
+    videoId: "_KEEG860nIc",
     duracao: 14,
   },
   {
@@ -387,7 +387,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Variação Linguística",
     tipo: "videoaula",
     descricao: "2-3 questões. Regional, social, histórica, situacional.",
-    videoId: "A-uzDgAIO5k",
+    videoId: "xis-2NVi5xs",
     duracao: 13,
   },
   {
@@ -397,7 +397,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Intertextualidade",
     tipo: "videoaula",
     descricao: "2-3 questões. Paródia, paráfrase, citação, referências.",
-    videoId: "DM9uOh3kbzE",
+    videoId: "DS5r3S_jGY0",
     duracao: 14,
   },
   {
@@ -407,7 +407,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Coesão e Coerência Textual",
     tipo: "videoaula",
     descricao: "2-3 questões. Conectivos, referenciação, progressão textual.",
-    videoId: "fRBCpBQIO5A",
+    videoId: "3E4ULflHHGo",
     duracao: 15,
   },
   // 🟢 PRIORIDADE BAIXA - Complementar (4-7 questões)
@@ -418,7 +418,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Semântica",
     tipo: "videoaula",
     descricao: "2-3 questões. Sinonímia, antonímia, polissemia, homonímia.",
-    videoId: "MJOCBHvE52g",
+    videoId: "dfkvdIGqZvs",
     duracao: 12,
   },
   {
@@ -428,7 +428,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Morfologia",
     tipo: "videoaula",
     descricao: "2 questões. Classes gramaticais, formação de palavras.",
-    videoId: "QYP0G1sBOz8",
+    videoId: "YC6fS21M0Sk",
     duracao: 13,
   },
   {
@@ -438,7 +438,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Sintaxe",
     tipo: "videoaula",
     descricao: "1-2 questões. Análise sintática, termos da oração.",
-    videoId: "tI_JWUNn4Uo",
+    videoId: "cybcR8E1jQ0",
     duracao: 14,
   },
   
@@ -452,7 +452,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Interpretação de Texto",
     tipo: "videoaula",
     descricao: "TOP 1 em Federais! 30-40% das questões. Compreensão, inferência, intenção do autor.",
-    videoId: "fRBCpBQIO5A",
+    videoId: "GXyFAA5GZuU",
     duracao: 15,
   },
   {
@@ -462,7 +462,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Ortografia e Acentuação",
     tipo: "videoaula",
     descricao: "TOP 2! 15-20% das questões. Novo acordo ortográfico, acentos, hífen.",
-    videoId: "MJOCBHvE52g",
+    videoId: "lEMbkVP22i0",
     duracao: 14,
   },
   {
@@ -472,7 +472,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Concordância Verbal e Nominal",
     tipo: "videoaula",
     descricao: "TOP 3! 15-20% das questões. Regras de concordância, casos especiais.",
-    videoId: "QYP0G1sBOz8",
+    videoId: "PcXqyBgGjJA",
     duracao: 16,
   },
   {
@@ -482,7 +482,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Regência Verbal e Nominal",
     tipo: "videoaula",
     descricao: "10-15% das questões. Principais regências, complementos.",
-    videoId: "tI_JWUNn4Uo",
+    videoId: "PpzrtH10liM",
     duracao: 15,
   },
   {
@@ -492,7 +492,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Crase",
     tipo: "videoaula",
     descricao: "10% das questões. Uso do acento grave, casos obrigatórios e proibidos.",
-    videoId: "QCJ_G6_jAus",
+    videoId: "omiPzdC_W7M",
     duracao: 13,
   },
   
@@ -505,7 +505,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Lógica de Argumentação",
     tipo: "videoaula",
     descricao: "TOP 1! 30% das questões. Proposições, conectivos lógicos, tabelas-verdade.",
-    videoId: "bQUbFCnXA-I",
+    videoId: "8C1-AnVAFPA",
     duracao: 18,
   },
   {
@@ -515,7 +515,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Problemas com Tabelas e Gráficos",
     tipo: "videoaula",
     descricao: "TOP 2! 25% das questões. Interpretação de dados, análise de informações.",
-    videoId: "HK2H-SVycIA",
+    videoId: "VN7-Q5oey30",
     duracao: 16,
   },
   {
@@ -525,7 +525,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Sequências Lógicas",
     tipo: "videoaula",
     descricao: "TOP 3! 20% das questões. Padrões numéricos, figuras geométricas, sequências.",
-    videoId: "PHdMo7be_uo",
+    videoId: "RM4Sv5jZ9B4",
     duracao: 14,
   },
   {
@@ -535,7 +535,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Diagramas de Venn",
     tipo: "videoaula",
     descricao: "15% das questões. Conjuntos, interseções, uniões.",
-    videoId: "RyvPjAsMLwk",
+    videoId: "vNI6pg-aFdY",
     duracao: 15,
   },
   {
@@ -545,7 +545,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Verdade e Mentira",
     tipo: "videoaula",
     descricao: "10% das questões. Problemas de lógica com afirmações verdadeiras/falsas.",
-    videoId: "Voaseu31krA",
+    videoId: "6q_Lslj-kV4",
     duracao: 13,
   },
   
@@ -558,7 +558,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Windows - Conceitos Básicos",
     tipo: "videoaula",
     descricao: "TOP 1! 25% das questões. Windows 10/11, área de trabalho, arquivos, pastas.",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "4jq8nO49mvE",
     duracao: 20,
   },
   {
@@ -568,7 +568,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Microsoft Office (Word e Excel)",
     tipo: "videoaula",
     descricao: "TOP 2! 25% das questões. Formatação, tabelas, fórmulas básicas.",
-    videoId: "d5WMTN76S1k",
+    videoId: "rOhf_jdjxsI",
     duracao: 18,
   },
   {
@@ -578,7 +578,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Internet e E-mail",
     tipo: "videoaula",
     descricao: "TOP 3! 20% das questões. Navegadores, protocolos (HTTP, HTTPS), e-mail.",
-    videoId: "ccyKzXoyjnM",
+    videoId: "DJ4xWmSe9pY",
     duracao: 16,
   },
   {
@@ -588,7 +588,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Segurança da Informação",
     tipo: "videoaula",
     descricao: "20% das questões. Vírus, malware, firewall, antivírus, backup.",
-    videoId: "3vjl1cEo07I",
+    videoId: "4e7BkZ7rLUU",
     duracao: 17,
   },
   {
@@ -598,7 +598,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "LibreOffice",
     tipo: "videoaula",
     descricao: "10% das questões. Writer, Calc, alternativa gratuita ao Office.",
-    videoId: "79cYGI9Aw-w",
+    videoId: "mw8yUyO4CVM",
     duracao: 15,
   },
   
@@ -611,7 +611,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Princípios da Administração Pública",
     tipo: "videoaula",
     descricao: "TOP 1! 30% das questões. LIMPE (Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência).",
-    videoId: "95ARVlEFVWU",
+    videoId: "Y_m2s4TXPyM",
     duracao: 18,
   },
   {
@@ -621,7 +621,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Poderes Administrativos",
     tipo: "videoaula",
     descricao: "TOP 2! 20% das questões. Vinculado, Discricionário, Hierárquico, Disciplinar, Regulamentar, Polícia.",
-    videoId: "BpBvJzQrAs0",
+    videoId: "iTRqy5MuHb8",
     duracao: 20,
   },
   {
@@ -631,7 +631,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Atos Administrativos",
     tipo: "videoaula",
     descricao: "20% das questões. Conceito, atributos, classificação, anulação e revogação.",
-    videoId: "JnAwvdD63Xg",
+    videoId: "0Rrk5t5nepQ",
     duracao: 19,
   },
   {
@@ -641,7 +641,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Licitações (Lei 8.666)",
     tipo: "videoaula",
     descricao: "15% das questões. Modalidades, princípios, fases do procedimento.",
-    videoId: "O1rKEY22YQA",
+    videoId: "qXe73cK0lkU",
     duracao: 22,
   },
   {
@@ -651,7 +651,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Agentes Públicos",
     tipo: "videoaula",
     descricao: "15% das questões. Servidores públicos, cargos, funções, regime jurídico.",
-    videoId: "wnnJSJG1LSk",
+    videoId: "dH2LEVkz0wk",
     duracao: 17,
   },
   
@@ -664,7 +664,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Direitos e Garantias Fundamentais",
     tipo: "videoaula",
     descricao: "TOP 1! 35% das questões. Direitos individuais e coletivos, Habeas Corpus, Mandado de Segurança.",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "4MCSM4nvZeo",
     duracao: 20,
   },
   {
@@ -674,7 +674,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Poder Legislativo, Executivo e Judiciário",
     tipo: "videoaula",
     descricao: "TOP 2! 25% das questões. Organização, competências, atribuições de cada poder.",
-    videoId: "d5WMTN76S1k",
+    videoId: "kXZV0O65f5M",
     duracao: 22,
   },
   {
@@ -684,7 +684,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Administração Pública",
     tipo: "videoaula",
     descricao: "20% das questões. Princípios, servidores públicos, licitação.",
-    videoId: "ccyKzXoyjnM",
+    videoId: "2nR-r4B61DU",
     duracao: 18,
   },
   {
@@ -694,7 +694,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Processo Legislativo",
     tipo: "videoaula",
     descricao: "10% das questões. Leis ordinárias, complementares, emendas constitucionais.",
-    videoId: "3vjl1cEo07I",
+    videoId: "5a9N_Z3Y4_A",
     duracao: 16,
   },
   {
@@ -704,7 +704,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Ordem Social",
     tipo: "videoaula",
     descricao: "10% das questões. Seguridade social, saúde, educação, cultura.",
-    videoId: "79cYGI9Aw-w",
+    videoId: "MHi62XpZvYQ",
     duracao: 15,
   },
   
@@ -717,7 +717,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Interpretação de Texto",
     tipo: "videoaula",
     descricao: "Técnicas de interpretação",
-    videoId: "tI_JWUNn4Uo",
+    videoId: "l-Z-2on_NU0",
     duracao: 15,
   },
   {
@@ -727,7 +727,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Ortografia e Acentuação",
     tipo: "videoaula",
     descricao: "Regras de acentuação",
-    videoId: "QCJ_G6_jAus",
+    videoId: "vY7M7E2w5u0",
     duracao: 14,
   },
   {
@@ -737,7 +737,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Pontuação",
     tipo: "videoaula",
     descricao: "Uso correto de vírgula e pontos",
-    videoId: "FzSsVDKgaXY",
+    videoId: "RZO6pTojlkg",
     duracao: 12,
   },
   
@@ -749,7 +749,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Regra de Três",
     tipo: "videoaula",
     descricao: "Simples e composta",
-    videoId: "RyvPjAsMLwk",
+    videoId: "BZ8FM_HqVA4",
     duracao: 14,
   },
   {
@@ -759,7 +759,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Equações do 1º Grau",
     tipo: "videoaula",
     descricao: "Resolução de equações lineares",
-    videoId: "Voaseu31krA",
+    videoId: "bWJrg5DyuMY",
     duracao: 12,
   },
   {
@@ -769,7 +769,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Porcentagem",
     tipo: "videoaula",
     descricao: "Cálculo e aplicações",
-    videoId: "GgAo7EqFX9Y",
+    videoId: "ySUypFakI5c",
     duracao: 13,
   },
   
@@ -781,7 +781,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Sequências Lógicas",
     tipo: "videoaula",
     descricao: "Padrões numéricos e de figuras",
-    videoId: "v-YLXKoGMbA",
+    videoId: "AYEcjiNMkps",
     duracao: 14,
   },
   {
@@ -791,7 +791,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Raciocínio Verbal",
     tipo: "videoaula",
     descricao: "Analogias e séries verbais",
-    videoId: "2py586t06GM",
+    videoId: "AQujqCESm8Q",
     duracao: 12,
   },
   {
@@ -811,7 +811,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Raciocínio Lógico com Provas Comentadas",
     tipo: "videoaula",
     descricao: "Resolução comentada de questões típicas de PM e bombeiros.",
-    videoId: "bQUbFCnXA-I",
+    videoId: "1AMYB78UUoQ",
     duracao: 21,
   },
   
@@ -823,7 +823,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Legislação Básica",
     tipo: "videoaula",
     descricao: "Estatuto dos servidores",
-    videoId: "wnnJSJG1LSk",
+    videoId: "g7p0_4TnE5Y",
     duracao: 20,
   },
   {
@@ -833,7 +833,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Direitos Humanos",
     tipo: "videoaula",
     descricao: "Princípios fundamentais",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "Z1cQCpQ3EmY",
     duracao: 18,
   },
   {
@@ -843,7 +843,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Ética no Serviço Público",
     tipo: "videoaula",
     descricao: "Código de ética",
-    videoId: "d5WMTN76S1k",
+    videoId: "V2opX40MwQQ",
     duracao: 16,
   },
   
@@ -856,7 +856,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Classes Gramaticais",
     tipo: "videoaula",
     descricao: "Substantivo, adjetivo, verbo",
-    videoId: "qk7_8CqUVgE",
+    videoId: "pn8GqTzN-Bc",
     duracao: 16,
   },
   {
@@ -866,7 +866,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Verbos - Tempos e Modos",
     tipo: "videoaula",
     descricao: "Conjugação verbal",
-    videoId: "1vEtlxjv7fk",
+    videoId: "NxVPW1y7FTg",
     duracao: 14,
   },
   {
@@ -876,7 +876,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Pronomes",
     tipo: "videoaula",
     descricao: "Tipos e uso correto",
-    videoId: "A-uzDgAIO5k",
+    videoId: "17bOH-mUY3k",
     duracao: 12,
   },
   {
@@ -886,7 +886,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Concordância em Concursos Municipais",
     tipo: "videoaula",
     descricao: "Casos que mais caem em prefeituras e câmaras.",
-    videoId: "FzSsVDKgaXY",
+    videoId: "a_kN2czUrEg",
     duracao: 15,
   },
   {
@@ -896,7 +896,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Interpretação de Texto Objetiva",
     tipo: "videoaula",
     descricao: "Estratégias para questões de múltipla escolha.",
-    videoId: "tI_JWUNn4Uo",
+    videoId: "B1lk04l-dRU",
     duracao: 14,
   },
   
@@ -908,7 +908,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Operações Básicas",
     tipo: "videoaula",
     descricao: "Adição, subtração, multiplicação",
-    videoId: "hGkdq9xX5-4",
+    videoId: "mNAAk6mKTJk",
     duracao: 14,
   },
   {
@@ -918,7 +918,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Frações",
     tipo: "videoaula",
     descricao: "Operações com frações",
-    videoId: "m7h7v81NBMg",
+    videoId: "i2GEeGSrZ_E",
     duracao: 12,
   },
   {
@@ -928,7 +928,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Números Decimais",
     tipo: "videoaula",
     descricao: "Operações e conversões",
-    videoId: "n-FiEYAMo3M",
+    videoId: "ijhusRH1P7M",
     duracao: 10,
   },
   {
@@ -938,7 +938,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Juros Simples e Compostos",
     tipo: "videoaula",
     descricao: "Aplicações financeiras cobradas em concursos municipais.",
-    videoId: "RyvPjAsMLwk",
+    videoId: "RNVgJHpOUrA",
     duracao: 16,
   },
   {
@@ -948,7 +948,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Razão e Proporção",
     tipo: "videoaula",
     descricao: "Grandezas direta e inversamente proporcionais.",
-    videoId: "Voaseu31krA",
+    videoId: "wPmDfX6eAco",
     duracao: 14,
   },
   
@@ -960,7 +960,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Atualidades do Brasil",
     tipo: "videoaula",
     descricao: "Política e economia brasileira",
-    videoId: "ccyKzXoyjnM",
+    videoId: "6dDo5PZkZ5I",
     duracao: 18,
   },
   {
@@ -970,7 +970,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Geografia do Brasil",
     tipo: "videoaula",
     descricao: "Regiões e características",
-    videoId: "3vjl1cEo07I",
+    videoId: "o7WjNVzzwAk",
     duracao: 16,
   },
   {
@@ -980,7 +980,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "História do Brasil",
     tipo: "videoaula",
     descricao: "Principais fatos históricos",
-    videoId: "79cYGI9Aw-w",
+    videoId: "QQtYVp--QXo",
     duracao: 20,
   },
   
@@ -992,7 +992,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Legislação Municipal",
     tipo: "videoaula",
     descricao: "Lei Orgânica do Município",
-    videoId: "95ARVlEFVWU",
+    videoId: "0Re4tZxowR8",
     duracao: 20,
   },
   {
@@ -1002,7 +1002,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Administração Pública",
     tipo: "videoaula",
     descricao: "Estrutura e funcionamento",
-    videoId: "BpBvJzQrAs0",
+    videoId: "FIghHQZw9MQ",
     duracao: 18,
   },
   {
@@ -1012,7 +1012,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Saúde Pública - SUS",
     tipo: "videoaula",
     descricao: "Princípios e diretrizes",
-    videoId: "JnAwvdD63Xg",
+    videoId: "kU2my6cOlnM",
     duracao: 22,
   },
   
@@ -1025,7 +1025,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Direitos Fundamentais",
     tipo: "videoaula",
     descricao: "CF/88 - Artigo 5º",
-    videoId: "O1rKEY22YQA",
+    videoId: "6Klm8iFt7LM",
     duracao: 24,
   },
   {
@@ -1035,7 +1035,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Organização do Estado",
     tipo: "videoaula",
     descricao: "União, Estados e Municípios",
-    videoId: "wnnJSJG1LSk",
+    videoId: "hG3jqNmo1io",
     duracao: 22,
   },
   {
@@ -1045,7 +1045,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Poder Legislativo",
     tipo: "videoaula",
     descricao: "Estrutura do Congresso",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "e988YJjtiuU",
     duracao: 20,
   },
   
@@ -1057,7 +1057,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Princípios da Administração",
     tipo: "videoaula",
     descricao: "LIMPE e outros princípios",
-    videoId: "d5WMTN76S1k",
+    videoId: "Duqgeckh57Q",
     duracao: 20,
   },
   {
@@ -1067,7 +1067,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Atos Administrativos",
     tipo: "videoaula",
     descricao: "Conceito e atributos",
-    videoId: "ccyKzXoyjnM",
+    videoId: "ElIHy1ptJbs",
     duracao: 22,
   },
   {
@@ -1089,7 +1089,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Crase",
     tipo: "videoaula",
     descricao: "Regras de uso da crase",
-    videoId: "DM9uOh3kbzE",
+    videoId: "ArBAwJ4GKuA",
     duracao: 14,
   },
   {
@@ -1099,7 +1099,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Colocação Pronominal",
     tipo: "videoaula",
     descricao: "Próclise, mesóclise e ênclise",
-    videoId: "fRBCpBQIO5A",
+    videoId: "gTLvLMECREY",
     duracao: 16,
   },
   {
@@ -1109,7 +1109,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Vozes Verbais",
     tipo: "videoaula",
     descricao: "Ativa, passiva e reflexiva",
-    videoId: "MJOCBHvE52g",
+    videoId: "dpx148MAN2A",
     duracao: 14,
   },
   
@@ -1121,7 +1121,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Lógica de Argumentação",
     tipo: "videoaula",
     descricao: "Silogismos e validade",
-    videoId: "pkirFTGTZos",
+    videoId: "zxNE4kIMdo8",
     duracao: 18,
   },
   {
@@ -1131,7 +1131,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Diagramas Lógicos",
     tipo: "videoaula",
     descricao: "Diagramas de Venn e Euler",
-    videoId: "UqOzIFDrm8Y",
+    videoId: "l_20kYKKZk0",
     duracao: 16,
   },
   {
@@ -1141,7 +1141,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Probabilidade",
     tipo: "videoaula",
     descricao: "Cálculo de probabilidades",
-    videoId: "NPUPQ8VaZ8E",
+    videoId: "oiQfucO6L6o",
     duracao: 18,
   },
   
@@ -1153,7 +1153,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Redes de Computadores",
     tipo: "videoaula",
     descricao: "LAN, WAN, TCP/IP",
-    videoId: "79cYGI9Aw-w",
+    videoId: "0EwX8uVyoC8",
     duracao: 20,
   },
   {
@@ -1163,7 +1163,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Internet e Email",
     tipo: "videoaula",
     descricao: "Navegadores e protocolos",
-    videoId: "95ARVlEFVWU",
+    videoId: "vS99_VHZ_KA",
     duracao: 18,
   },
   {
@@ -1173,7 +1173,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Pacote Office",
     tipo: "videoaula",
     descricao: "Word, Excel e PowerPoint",
-    videoId: "BpBvJzQrAs0",
+    videoId: "HQXBfgX9ySA",
     duracao: 22,
   },
   {
@@ -1193,7 +1193,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Redes, Internet e Segurança",
     tipo: "videoaula",
     descricao: "Conceitos de rede, navegação segura e backup.",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "q-2EP0EpnKM",
     duracao: 17,
   },
   
@@ -1206,7 +1206,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Geometria Plana",
     tipo: "videoaula",
     descricao: "Áreas e perímetros",
-    videoId: "J91pp9WL77s",
+    videoId: "0CnUdzmpO8E",
     duracao: 20,
   },
   {
@@ -1216,7 +1216,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Conjuntos Numéricos",
     tipo: "videoaula",
     descricao: "Naturais, inteiros, racionais",
-    videoId: "-3z9VTnWZ4Q",
+    videoId: "rDEJDS5zJ3U",
     duracao: 16,
   },
   {
@@ -1226,7 +1226,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Funções",
     tipo: "videoaula",
     descricao: "Função afim e quadrática",
-    videoId: "-q-nHpRHeOw",
+    videoId: "SPZqQ5qn3P0",
     duracao: 18,
   },
   
@@ -1238,7 +1238,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Cinemática - MRU e MRUV",
     tipo: "videoaula",
     descricao: "Movimento retilíneo",
-    videoId: "1SDx6I8G114",
+    videoId: "nguH7yHaZHU",
     duracao: 18,
   },
   {
@@ -1248,7 +1248,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Leis de Newton",
     tipo: "videoaula",
     descricao: "As três leis do movimento",
-    videoId: "6gpZKL3fvEA",
+    videoId: "dU14qCv5AuI",
     duracao: 16,
   },
   {
@@ -1258,7 +1258,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Trabalho e Energia",
     tipo: "videoaula",
     descricao: "Energia cinética e potencial",
-    videoId: "bQUbFCnXA-I",
+    videoId: "ltHzo7j_6Wc",
     duracao: 18,
   },
   
@@ -1270,7 +1270,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Orações Subordinadas",
     tipo: "videoaula",
     descricao: "Substantivas, adjetivas, adverbiais",
-    videoId: "QYP0G1sBOz8",
+    videoId: "6_JhY4Y-78E",
     duracao: 18,
   },
   {
@@ -1280,7 +1280,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Coesão e Coerência",
     tipo: "videoaula",
     descricao: "Elementos de ligação textual",
-    videoId: "tI_JWUNn4Uo",
+    videoId: "IIU6i3UXyi0",
     duracao: 14,
   },
   {
@@ -1290,7 +1290,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Compreensão Textual",
     tipo: "videoaula",
     descricao: "Estratégias de leitura",
-    videoId: "QCJ_G6_jAus",
+    videoId: "JQYZ60SZbgc",
     duracao: 16,
   },
   
@@ -1302,7 +1302,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Química Geral",
     tipo: "videoaula",
     descricao: "Átomos e moléculas",
-    videoId: "HK2H-SVycIA",
+    videoId: "K_uxeZ9GNIo",
     duracao: 18,
   },
   {
@@ -1312,7 +1312,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Funções Inorgânicas",
     tipo: "videoaula",
     descricao: "Ácidos, bases, sais",
-    videoId: "PHdMo7be_uo",
+    videoId: "jJ0PfLUBKnQ",
     duracao: 20,
   },
   {
@@ -1322,7 +1322,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Estequiometria",
     tipo: "videoaula",
     descricao: "Cálculos químicos",
-    videoId: "RyvPjAsMLwk",
+    videoId: "Xn-h4BkPp-U",
     duracao: 22,
   },
   
@@ -1334,7 +1334,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "English Grammar",
     tipo: "videoaula",
     descricao: "Tempos verbais básicos",
-    videoId: "JnAwvdD63Xg",
+    videoId: "BVHIClsr4XE",
     duracao: 16,
   },
   {
@@ -1344,7 +1344,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Reading Comprehension",
     tipo: "videoaula",
     descricao: "Técnicas de leitura",
-    videoId: "O1rKEY22YQA",
+    videoId: "JPpHtxQMjBc",
     duracao: 18,
   },
   {
@@ -1366,7 +1366,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "História do Brasil",
     tipo: "videoaula",
     descricao: "Do colonial à república",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "QP0hLZxkfLs",
     duracao: 20,
   },
   {
@@ -1376,7 +1376,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Segunda Guerra Mundial",
     tipo: "videoaula",
     descricao: "Causas e consequências",
-    videoId: "d5WMTN76S1k",
+    videoId: "v9aau5onflo",
     duracao: 22,
   },
   {
@@ -1386,7 +1386,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Guerra Fria",
     tipo: "videoaula",
     descricao: "Bipolarização mundial",
-    videoId: "ccyKzXoyjnM",
+    videoId: "cAwsLaO4HGQ",
     duracao: 18,
   },
   
@@ -1408,7 +1408,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Geopolítica",
     tipo: "videoaula",
     descricao: "Relações internacionais",
-    videoId: "79cYGI9Aw-w",
+    videoId: "VYfMr7FcDq0",
     duracao: 18,
   },
   {
@@ -1418,7 +1418,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Geografia do Brasil",
     tipo: "videoaula",
     descricao: "Aspectos físicos e regionais",
-    videoId: "95ARVlEFVWU",
+    videoId: "odUKlgduFhU",
     duracao: 20,
   },
   {
@@ -1438,7 +1438,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Análise Combinatória e Probabilidade",
     tipo: "videoaula",
     descricao: "Contagem, arranjos, combinações e probabilidade básica.",
-    videoId: "6gpZKL3fvEA",
+    videoId: "SGR5FZYgx9g",
     duracao: 19,
   },
   {
@@ -1448,7 +1448,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Hidrostática e Hidrodinâmica",
     tipo: "videoaula",
     descricao: "Pressão, empuxo e fluxo de fluidos.",
-    videoId: "d5WMTN76S1k",
+    videoId: "92QXnAdQWmg",
     duracao: 17,
   },
   {
@@ -1458,7 +1458,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Gravitação e Satélites",
     tipo: "videoaula",
     descricao: "Lei da gravitação universal e movimento orbital.",
-    videoId: "HK2H-SVycIA",
+    videoId: "qO1rEMqEuSg",
     duracao: 18,
   },
   {
@@ -1468,7 +1468,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Morfologia e Formação de Palavras",
     tipo: "videoaula",
     descricao: "Prefixos, sufixos e derivação para provas militares.",
-    videoId: "fRBCpBQIO5A",
+    videoId: "YlvnsZ9ZUEU",
     duracao: 15,
   },
   {
@@ -1478,7 +1478,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Pontuação e Sinais Indicativos",
     tipo: "videoaula",
     descricao: "Uso de vírgula e dois-pontos em textos formais.",
-    videoId: "MJOCBHvE52g",
+    videoId: "uibj0W-SdTY",
     duracao: 14,
   },
   {
@@ -1488,7 +1488,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Química Orgânica — Introdução",
     tipo: "videoaula",
     descricao: "Cadeias carbônicas, funções e nomenclatura básica.",
-    videoId: "2py586t06GM",
+    videoId: "o1zyNaogsRo",
     duracao: 22,
   },
   {
@@ -1498,7 +1498,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Oxirredução",
     tipo: "videoaula",
     descricao: "Nox, agentes oxidantes e redutores.",
-    videoId: "fkGQ_0Ji2_o",
+    videoId: "4VT2LWMhIyE",
     duracao: 20,
   },
   {
@@ -1508,7 +1508,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Conditional Sentences",
     tipo: "videoaula",
     descricao: "Zero, first, second e third conditional.",
-    videoId: "v-YLXKoGMbA",
+    videoId: "ytFWZ0P890o",
     duracao: 15,
   },
   {
@@ -1518,7 +1518,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Passive Voice",
     tipo: "videoaula",
     descricao: "Voz passiva e transformações.",
-    videoId: "hGkdq9xX5-4",
+    videoId: "897HgRtj6ak",
     duracao: 14,
   },
   {
@@ -1528,7 +1528,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "História Antiga — Grécia e Roma",
     tipo: "videoaula",
     descricao: "Democracia ateniense e Império Romano.",
-    videoId: "wnnJSJG1LSk",
+    videoId: "HJMns0ipipI",
     duracao: 21,
   },
   {
@@ -1538,7 +1538,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Revoluções Industriais",
     tipo: "videoaula",
     descricao: "Contexto econômico e social dos séculos XVIII e XIX.",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "laavOBDF2BA",
     duracao: 19,
   },
   {
@@ -1548,7 +1548,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Climatologia",
     tipo: "videoaula",
     descricao: "Massas de ar, frentes e climas do Brasil.",
-    videoId: "PHdMo7be_uo",
+    videoId: "Rweiiu8L7f4",
     duracao: 18,
   },
   {
@@ -1558,7 +1558,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Recursos Naturais e Energia",
     tipo: "videoaula",
     descricao: "Matriz energética e geopolítica de recursos.",
-    videoId: "RyvPjAsMLwk",
+    videoId: "yMv_OS36R9o",
     duracao: 17,
   },
   
@@ -1571,7 +1571,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Cinemática Escalar",
     tipo: "videoaula",
     descricao: "MRU e MRUV",
-    videoId: "Voaseu31krA",
+    videoId: "UrMke9Rc48I",
     duracao: 18,
   },
   {
@@ -1581,7 +1581,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Dinâmica - Leis de Newton",
     tipo: "videoaula",
     descricao: "As três leis do movimento",
-    videoId: "GgAo7EqFX9Y",
+    videoId: "Yd5fO-afNbk",
     duracao: 16,
   },
   {
@@ -1591,7 +1591,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Óptica Geométrica",
     tipo: "videoaula",
     descricao: "Reflexão e refração",
-    videoId: "v-YLXKoGMbA",
+    videoId: "kHYpjD6HYGs",
     duracao: 20,
   },
   {
@@ -1601,7 +1601,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Eletricidade Básica",
     tipo: "videoaula",
     descricao: "Carga, corrente, resistência e Lei de Ohm.",
-    videoId: "1SDx6I8G114",
+    videoId: "sUuqKz8oVFs",
     duracao: 19,
   },
   {
@@ -1611,7 +1611,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Ondas e Som",
     tipo: "videoaula",
     descricao: "Características das ondas, interferência e fenômenos sonoros.",
-    videoId: "6gpZKL3fvEA",
+    videoId: "_TIjaafWpyk",
     duracao: 18,
   },
   
@@ -1623,7 +1623,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Tabela Periódica",
     tipo: "videoaula",
     descricao: "Propriedades periódicas",
-    videoId: "2py586t06GM",
+    videoId: "yv5168bi1X4",
     duracao: 16,
   },
   {
@@ -1633,7 +1633,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Ligações Químicas",
     tipo: "videoaula",
     descricao: "Iônica, covalente, metálica",
-    videoId: "fkGQ_0Ji2_o",
+    videoId: "jhIwCgrllrs",
     duracao: 18,
   },
   {
@@ -1643,7 +1643,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Estequiometria",
     tipo: "videoaula",
     descricao: "Cálculos químicos",
-    videoId: "hGkdq9xX5-4",
+    videoId: "deBaO49N1H8",
     duracao: 22,
   },
   {
@@ -1653,7 +1653,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Soluções e Concentração",
     tipo: "videoaula",
     descricao: "Molaridade, diluição e misturas.",
-    videoId: "PHdMo7be_uo",
+    videoId: "yU70WTXKyrc",
     duracao: 17,
   },
   {
@@ -1663,7 +1663,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Termoquímica",
     tipo: "videoaula",
     descricao: "Calor de reação, entalpia e Lei de Hess.",
-    videoId: "RyvPjAsMLwk",
+    videoId: "zytBSQMYxxg",
     duracao: 21,
   },
   
@@ -1675,7 +1675,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Citologia",
     tipo: "videoaula",
     descricao: "Estrutura celular",
-    videoId: "BpBvJzQrAs0",
+    videoId: "WO9QRwigut4",
     duracao: 20,
   },
   {
@@ -1685,7 +1685,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Genética - Leis de Mendel",
     tipo: "videoaula",
     descricao: "Primeira e segunda lei",
-    videoId: "JnAwvdD63Xg",
+    videoId: "FukGhthfkmw",
     duracao: 18,
   },
   {
@@ -1695,7 +1695,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Ecologia",
     tipo: "videoaula",
     descricao: "Relações ecológicas",
-    videoId: "O1rKEY22YQA",
+    videoId: "AwfEmUnrk9g",
     duracao: 16,
   },
   {
@@ -1705,7 +1705,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Evolução e Seleção Natural",
     tipo: "videoaula",
     descricao: "Darwin, evidências e especiação.",
-    videoId: "HK2H-SVycIA",
+    videoId: "Uodc0C4jFQs",
     duracao: 18,
   },
   {
@@ -1715,7 +1715,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Sistema Imunológico",
     tipo: "videoaula",
     descricao: "Imunidade inata e adaptativa, vacinas.",
-    videoId: "bQUbFCnXA-I",
+    videoId: "MAueKFa9HyI",
     duracao: 17,
   },
   
@@ -1727,7 +1727,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Brasil Colonial",
     tipo: "videoaula",
     descricao: "Colonização portuguesa",
-    videoId: "wnnJSJG1LSk",
+    videoId: "oRLtfByWTnA",
     duracao: 20,
   },
   {
@@ -1737,7 +1737,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Revolução Francesa",
     tipo: "videoaula",
     descricao: "Causas e consequências",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "bmr1Txq1fj4",
     duracao: 18,
   },
   {
@@ -1747,7 +1747,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Segunda Guerra Mundial",
     tipo: "videoaula",
     descricao: "Desenvolvimento e consequências",
-    videoId: "d5WMTN76S1k",
+    videoId: "ZffDTZTmLGI",
     duracao: 25,
   },
   {
@@ -1757,7 +1757,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Brasil República Velha e Era Vargas",
     tipo: "videoaula",
     descricao: "Café com leite, Revolução de 30 e Estado Novo.",
-    videoId: "ccyKzXoyjnM",
+    videoId: "1olQ37UbFW4",
     duracao: 22,
   },
   {
@@ -1767,7 +1767,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Idade Média e Moderna",
     tipo: "videoaula",
     descricao: "Feudalismo, Renascimento e reformas religiosas.",
-    videoId: "3vjl1cEo07I",
+    videoId: "zUp8O8Ib_QI",
     duracao: 20,
   },
   
@@ -1779,7 +1779,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Geologia e Relevo",
     tipo: "videoaula",
     descricao: "Estrutura da Terra",
-    videoId: "ccyKzXoyjnM",
+    videoId: "hYkIOihM2yA",
     duracao: 16,
   },
   {
@@ -1789,7 +1789,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Clima e Vegetação",
     tipo: "videoaula",
     descricao: "Climas do Brasil",
-    videoId: "3vjl1cEo07I",
+    videoId: "WNO1TQgIsEY",
     duracao: 18,
   },
   {
@@ -1799,7 +1799,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Urbanização",
     tipo: "videoaula",
     descricao: "Processo urbano brasileiro",
-    videoId: "79cYGI9Aw-w",
+    videoId: "HSKPSEDdQJw",
     duracao: 20,
   },
   {
@@ -1809,7 +1809,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Biomas e Vegetação do Brasil",
     tipo: "videoaula",
     descricao: "Cerrado, Mata Atlântica, Amazônia e adaptações.",
-    videoId: "95ARVlEFVWU",
+    videoId: "as53--Rbj1k",
     duracao: 18,
   },
   {
@@ -1819,7 +1819,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "População e Migrações",
     tipo: "videoaula",
     descricao: "Crescimento, transição demográfica e fluxos migratórios.",
-    videoId: "BpBvJzQrAs0",
+    videoId: "-6VAiIQwvIE",
     duracao: 17,
   },
   
@@ -1831,7 +1831,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Reading Comprehension",
     tipo: "videoaula",
     descricao: "Técnicas de leitura",
-    videoId: "95ARVlEFVWU",
+    videoId: "34w65_5nVLg",
     duracao: 15,
   },
   {
@@ -1841,7 +1841,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Grammar - Verb Tenses",
     tipo: "videoaula",
     descricao: "Tempos verbais",
-    videoId: "BpBvJzQrAs0",
+    videoId: "7ZncvWZpYm4",
     duracao: 18,
   },
   {
@@ -1851,7 +1851,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Vocabulário FUVEST",
     tipo: "videoaula",
     descricao: "Palavras mais cobradas",
-    videoId: "JnAwvdD63Xg",
+    videoId: "SJiC0kvNQCM",
     duracao: 12,
   },
   {
@@ -1861,7 +1861,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Phrasal Verbs Essenciais",
     tipo: "videoaula",
     descricao: "Verbos compostos mais frequentes em vestibulares.",
-    videoId: "DM9uOh3kbzE",
+    videoId: "NnsKbhmt8co",
     duracao: 16,
   },
   {
@@ -1885,7 +1885,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 HISTÓRIA: República Brasileira",
     tipo: "videoaula",
     descricao: "TOP 1 História! 8-10 questões. Era Vargas, Ditadura Militar (1964-1985), Redemocratização, Nova República.",
-    videoId: "O1rKEY22YQA",
+    videoId: "sXPjiymJyMQ",
     duracao: 18,
   },
   {
@@ -1895,7 +1895,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 HISTÓRIA: Brasil Colônia",
     tipo: "videoaula",
     descricao: "TOP 2 História! 5-6 questões. Ciclos econômicos (açúcar, ouro), Escravidão africana, Administração colonial.",
-    videoId: "wnnJSJG1LSk",
+    videoId: "RX2eB7zf87g",
     duracao: 16,
   },
   {
@@ -1905,7 +1905,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 HISTÓRIA: 2ª Guerra Mundial e Guerra Fria",
     tipo: "videoaula",
     descricao: "TOP 3 História! 4-5 questões. Nazismo, Fascismo, Holocausto, Bipolarização mundial (EUA vs URSS).",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "nwTmnzhQ1rY",
     duracao: 18,
   },
   {
@@ -1915,7 +1915,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "HISTÓRIA: Movimentos Sociais no Brasil",
     tipo: "videoaula",
     descricao: "3-4 questões. Abolicionismo, Trabalhista, MST, Movimento Negro, Feminismo.",
-    videoId: "d5WMTN76S1k",
+    videoId: "nu505BvywsU",
     duracao: 15,
   },
   {
@@ -1925,7 +1925,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "HISTÓRIA: Império Brasileiro",
     tipo: "videoaula",
     descricao: "3-4 questões. D. Pedro I, D. Pedro II, Crise do Império, Abolição.",
-    videoId: "ccyKzXoyjnM",
+    videoId: "5nHU5eu485c",
     duracao: 16,
   },
   {
@@ -1935,7 +1935,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "HISTÓRIA: Revolução Industrial",
     tipo: "videoaula",
     descricao: "2-3 questões. Primeira e Segunda revolução, Transformações sociais, Capitalismo.",
-    videoId: "3vjl1cEo07I",
+    videoId: "YCOzYyV3axY",
     duracao: 14,
   },
   // 🔥 GEOGRAFIA - Tópicos prioritários (45 questões)
@@ -1946,7 +1946,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 GEOGRAFIA: Geografia Urbana",
     tipo: "videoaula",
     descricao: "TOP 1 Geografia! 7-8 questões. Urbanização brasileira, Problemas urbanos (mobilidade, violência, moradia).",
-    videoId: "79cYGI9Aw-w",
+    videoId: "o9GGlhnnA1A",
     duracao: 17,
   },
   {
@@ -1956,7 +1956,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 GEOGRAFIA: Meio Ambiente e Sustentabilidade",
     tipo: "videoaula",
     descricao: "TOP 2 Geografia! 6-7 questões. Biomas brasileiros, Desmatamento, Mudanças climáticas.",
-    videoId: "95ARVlEFVWU",
+    videoId: "k5oTxQdV_Y0",
     duracao: 18,
   },
   {
@@ -1966,7 +1966,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 GEOGRAFIA: Climatologia",
     tipo: "videoaula",
     descricao: "TOP 3 Geografia! 5-6 questões. Climas do Brasil, Fatores climáticos, Fenômenos atmosféricos.",
-    videoId: "BpBvJzQrAs0",
+    videoId: "Tl9k3pkuVP4",
     duracao: 16,
   },
   {
@@ -1976,7 +1976,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "GEOGRAFIA: Geopolítica Mundial",
     tipo: "videoaula",
     descricao: "4-5 questões. Conflitos internacionais, Globalização, Blocos econômicos.",
-    videoId: "JnAwvdD63Xg",
+    videoId: "9RnHZkhxFDA",
     duracao: 17,
   },
   {
@@ -1986,7 +1986,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "GEOGRAFIA: Demografia",
     tipo: "videoaula",
     descricao: "4-5 questões. População brasileira, Migrações, Pirâmides etárias.",
-    videoId: "O1rKEY22YQA",
+    videoId: "jd_Pq49Zrm4",
     duracao: 15,
   },
   {
@@ -1996,7 +1996,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "GEOGRAFIA: Cartografia",
     tipo: "videoaula",
     descricao: "3-4 questões. Mapas, Escalas, Projeções cartográficas.",
-    videoId: "wnnJSJG1LSk",
+    videoId: "x0B7Wv6bCfU",
     duracao: 14,
   },
   {
@@ -2006,7 +2006,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "GEOGRAFIA: Agricultura Brasileira",
     tipo: "videoaula",
     descricao: "3-4 questões. Agronegócio, Reforma agrária, Agricultura familiar.",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "GjWx4RIlXO8",
     duracao: 16,
   },
   
@@ -2017,7 +2017,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 BIOLOGIA: Ecologia e Meio Ambiente",
     tipo: "videoaula",
     descricao: "TOP 1 Biologia! 8-10 questões. Cadeias alimentares, ciclos biogeoquímicos, poluição, sucessão ecológica.",
-    videoId: "d5WMTN76S1k",
+    videoId: "Px9vsidG8ds",
     duracao: 15,
   },
   {
@@ -2027,7 +2027,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 FÍSICA: Mecânica",
     tipo: "videoaula",
     descricao: "TOP 1 Física! 10-12 questões. Cinemática (MRU, MRUV), Leis de Newton, Energia mecânica, Trabalho.",
-    videoId: "ccyKzXoyjnM",
+    videoId: "f1prnafhQtE",
     duracao: 20,
   },
   {
@@ -2037,7 +2037,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 FÍSICA: Eletricidade",
     tipo: "videoaula",
     descricao: "TOP 2 Física! 8-9 questões. Circuitos elétricos, Lei de Ohm, Potência elétrica, Consumo de energia.",
-    videoId: "3vjl1cEo07I",
+    videoId: "HOfNPwdF_es",
     duracao: 17,
   },
   {
@@ -2047,7 +2047,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 QUÍMICA: Química Ambiental",
     tipo: "videoaula",
     descricao: "TOP 1 Química! 6-7 questões. Poluição, Efeito estufa, Chuva ácida, Aquecimento global.",
-    videoId: "79cYGI9Aw-w",
+    videoId: "A8J07TaDiDA",
     duracao: 18,
   },
   {
@@ -2057,7 +2057,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 BIOLOGIA: Citologia",
     tipo: "videoaula",
     descricao: "TOP 2 Biologia! 5-6 questões. Células procariotas/eucariotas, Organelas, Respiração celular.",
-    videoId: "95ARVlEFVWU",
+    videoId: "N33jWXzV8RU",
     duracao: 16,
   },
   {
@@ -2067,7 +2067,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 BIOLOGIA: Genética",
     tipo: "videoaula",
     descricao: "TOP 3 Biologia! 5-6 questões. Leis de Mendel, Heredogramas, Grupos sanguíneos.",
-    videoId: "BpBvJzQrAs0",
+    videoId: "tUtj4HIg4Wo",
     duracao: 17,
   },
   {
@@ -2077,7 +2077,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 FÍSICA: Ondulatória",
     tipo: "videoaula",
     descricao: "TOP 3 Física! 6-7 questões. Ondas sonoras e eletromagnéticas, Características das ondas.",
-    videoId: "JnAwvdD63Xg",
+    videoId: "Cn_sUKVn1PE",
     duracao: 15,
   },
   {
@@ -2087,7 +2087,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 QUÍMICA: Estequiometria",
     tipo: "videoaula",
     descricao: "TOP 2 Química! 5-6 questões. Cálculos químicos, Rendimento de reações, Reagente limitante.",
-    videoId: "O1rKEY22YQA",
+    videoId: "vodua1lGa68",
     duracao: 19,
   },
   {
@@ -2097,7 +2097,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "BIOLOGIA: Evolução",
     tipo: "videoaula",
     descricao: "4-5 questões. Darwin, Seleção natural, Especiação.",
-    videoId: "wnnJSJG1LSk",
+    videoId: "KvxeYq4cAwI",
     duracao: 14,
   },
   {
@@ -2107,7 +2107,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "BIOLOGIA: Fisiologia Humana",
     tipo: "videoaula",
     descricao: "4-5 questões. Sistemas do corpo (digestório, circulatório, respiratório).",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "jTcsW7gHIO8",
     duracao: 16,
   },
   {
@@ -2117,7 +2117,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "QUÍMICA: Eletroquímica",
     tipo: "videoaula",
     descricao: "4-5 questões. Pilhas, Baterias, Eletrólise, Corrosão.",
-    videoId: "ccyKzXoyjnM",
+    videoId: "hv_gJGHm4kk",
     duracao: 17,
   },
   {
@@ -2127,7 +2127,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "QUÍMICA: Química Orgânica",
     tipo: "videoaula",
     descricao: "4-5 questões. Funções orgânicas, Nomenclatura, Isomeria.",
-    videoId: "3vjl1cEo07I",
+    videoId: "wuNOtwIQED0",
     duracao: 18,
   },
   {
@@ -2137,7 +2137,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "FÍSICA: Óptica",
     tipo: "videoaula",
     descricao: "4-5 questões. Espelhos, Lentes, Refração da luz.",
-    videoId: "79cYGI9Aw-w",
+    videoId: "76cFKR3AFLk",
     duracao: 14,
   },
   {
@@ -2147,7 +2147,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "FÍSICA: Termologia",
     tipo: "videoaula",
     descricao: "4-5 questões. Calor, Temperatura, Dilatação térmica.",
-    videoId: "95ARVlEFVWU",
+    videoId: "JCDqPXDZESM",
     duracao: 15,
   },
   {
@@ -2157,7 +2157,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "BIOLOGIA: Botânica",
     tipo: "videoaula",
     descricao: "3-4 questões. Fotossíntese, Partes das plantas, Classificação.",
-    videoId: "BpBvJzQrAs0",
+    videoId: "Oe9v6IpnxDc",
     duracao: 13,
   },
   
@@ -2173,7 +2173,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Direito Penal: Crimes contra a Pessoa",
     tipo: "videoaula",
     descricao: "TOP 1! 30% das questões. Homicídio, lesão corporal, sequestro, ameaça.",
-    videoId: "QCJ_G6_jAus",
+    videoId: "iwNKmb97xSY",
     duracao: 20,
   },
   {
@@ -2183,7 +2183,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Direito Penal: Crimes contra o Patrimônio",
     tipo: "videoaula",
     descricao: "TOP 2! 25% das questões. Furto, roubo, estelionato, receptação.",
-    videoId: "FzSsVDKgaXY",
+    videoId: "DAqJ1ULJExU",
     duracao: 22,
   },
   {
@@ -2193,7 +2193,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Direito Penal: Teoria do Crime",
     tipo: "videoaula",
     descricao: "20% das questões. Dolo, culpa, tipicidade, antijuridicidade.",
-    videoId: "qk7_8CqUVgE",
+    videoId: "7lLVBCXumRI",
     duracao: 18,
   },
   {
@@ -2203,7 +2203,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Código de Trânsito Brasileiro",
     tipo: "videoaula",
     descricao: "Essencial para PRF! Infrações, multas, pontuação, documentos.",
-    videoId: "1vEtlxjv7fk",
+    videoId: "16RqOAVqRlU",
     duracao: 25,
   },
   {
@@ -2213,7 +2213,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Lei de Drogas (Lei 11.343/2006)",
     tipo: "videoaula",
     descricao: "15% das questões. Tráfico, porte, tratamento, prevenção.",
-    videoId: "A-uzDgAIO5k",
+    videoId: "5UmGFhLgw0k",
     duracao: 17,
   },
   
@@ -2227,7 +2227,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Direito Processual Civil: Jurisdição e Competência",
     tipo: "videoaula",
     descricao: "TOP 1! 25% das questões. Jurisdição, competência territorial, funcional.",
-    videoId: "DM9uOh3kbzE",
+    videoId: "6pmkDKgJPTU",
     duracao: 22,
   },
   {
@@ -2237,7 +2237,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Direito Processual: Prazos Processuais",
     tipo: "videoaula",
     descricao: "TOP 2! 20% das questões. Prazos, preclusão, contagem de prazo.",
-    videoId: "fRBCpBQIO5A",
+    videoId: "YIylsE6LprQ",
     duracao: 18,
   },
   {
@@ -2247,7 +2247,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Recursos",
     tipo: "videoaula",
     descricao: "18% das questões. Apelação, agravo, embargos, recurso especial.",
-    videoId: "MJOCBHvE52g",
+    videoId: "naCkRFjTmc4",
     duracao: 20,
   },
   {
@@ -2257,7 +2257,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Provas no Processo",
     tipo: "videoaula",
     descricao: "15% das questões. Prova documental, testemunhal, pericial.",
-    videoId: "QYP0G1sBOz8",
+    videoId: "kB81-xVUX2w",
     duracao: 17,
   },
   {
@@ -2267,7 +2267,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Redação Oficial",
     tipo: "videoaula",
     descricao: "Essencial para Tribunais! Ofício, memorando, relatório, pareceres.",
-    videoId: "tI_JWUNn4Uo",
+    videoId: "nxc_iFjlUxQ",
     duracao: 20,
   },
   
@@ -2282,7 +2282,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 LDB (Lei 9.394/96)",
     tipo: "videoaula",
     descricao: "TOP 1 Professores! 40% das questões de legislação. Estrutura, organização, financiamento da educação.",
-    videoId: "QCJ_G6_jAus",
+    videoId: "9fDM_QCizTU",
     duracao: 25,
   },
   {
@@ -2292,7 +2292,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 ECA - Estatuto da Criança e do Adolescente",
     tipo: "videoaula",
     descricao: "TOP 2! 20% das questões. Direitos fundamentais, proteção integral.",
-    videoId: "FzSsVDKgaXY",
+    videoId: "oQmr7Ymh008",
     duracao: 18,
   },
   {
@@ -2302,7 +2302,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "BNCC - Base Nacional Comum Curricular",
     tipo: "videoaula",
     descricao: "15% das questões. Competências, habilidades, áreas do conhecimento.",
-    videoId: "qk7_8CqUVgE",
+    videoId: "gOkxJQwSIww",
     duracao: 20,
   },
   {
@@ -2312,7 +2312,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Teorias de Aprendizagem",
     tipo: "videoaula",
     descricao: "Piaget, Vygotsky, Wallon, construtivismo, sociointeracionismo.",
-    videoId: "1vEtlxjv7fk",
+    videoId: "V9dwNtKDEjE",
     duracao: 22,
   },
   {
@@ -2322,7 +2322,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Avaliação Educacional",
     tipo: "videoaula",
     descricao: "Avaliação formativa, somativa, diagnóstica, feedback.",
-    videoId: "A-uzDgAIO5k",
+    videoId: "j6za9U7Ns4o",
     duracao: 16,
   },
   
@@ -2334,7 +2334,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 SUS: Princípios e Diretrizes",
     tipo: "videoaula",
     descricao: "TOP 1 Saúde! 35% das questões. Universalidade, equidade, integralidade, descentralização.",
-    videoId: "DM9uOh3kbzE",
+    videoId: "4yv2zII7jWw",
     duracao: 22,
   },
   {
@@ -2344,7 +2344,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "🔥 Leis Orgânicas da Saúde (8.080 e 8.142)",
     tipo: "videoaula",
     descricao: "TOP 2! 30% das questões. Organização do SUS, participação popular, financiamento.",
-    videoId: "fRBCpBQIO5A",
+    videoId: "MJ7BWs2plYo",
     duracao: 20,
   },
   {
@@ -2354,7 +2354,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Políticas de Saúde no Brasil",
     tipo: "videoaula",
     descricao: "15% das questões. ESF, PSF, programas nacionais de saúde.",
-    videoId: "MJOCBHvE52g",
+    videoId: "pBPR2rsWL24",
     duracao: 18,
   },
   
@@ -2366,7 +2366,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Concordância Verbal para PM/Bombeiros",
     tipo: "videoaula",
     descricao: "Casos especiais de concordância cobrados em concursos.",
-    videoId: "QYP0G1sBOz8",
+    videoId: "DSA0-5YcwfA",
     duracao: 16,
   },
   {
@@ -2376,7 +2376,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Regência Verbal - Questões de Prova",
     tipo: "videoaula",
     descricao: "Verbos que mais caem em concursos estaduais.",
-    videoId: "qk7_8CqUVgE",
+    videoId: "VqRrP8pnMok",
     duracao: 15,
   },
   {
@@ -2386,7 +2386,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Porcentagem Aplicada",
     tipo: "videoaula",
     descricao: "Cálculos de porcentagem em situações práticas.",
-    videoId: "-3z9VTnWZ4Q",
+    videoId: "J3lwBTutjaw",
     duracao: 17,
   },
   {
@@ -2396,7 +2396,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Geometria Plana - Questões PM",
     tipo: "videoaula",
     descricao: "Área, perímetro e volume para concursos.",
-    videoId: "J91pp9WL77s",
+    videoId: "8M6f2kfONFg",
     duracao: 18,
   },
   {
@@ -2406,7 +2406,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Lógica Proposicional",
     tipo: "videoaula",
     descricao: "Proposições, conectivos e tabela verdade.",
-    videoId: "Voaseu31krA",
+    videoId: "R932r14rMHw",
     duracao: 20,
   },
   {
@@ -2416,7 +2416,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Windows 10 para Concursos",
     tipo: "videoaula",
     descricao: "Sistema operacional mais cobrado.",
-    videoId: "cWSCZlVJX2Y",
+    videoId: "Dvs424Ur1Io",
     duracao: 16,
   },
   {
@@ -2426,7 +2426,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Microsoft Office - Excel",
     tipo: "videoaula",
     descricao: "Fórmulas e funções essenciais.",
-    videoId: "d5WMTN76S1k",
+    videoId: "cUi2WgUk9Qk",
     duracao: 19,
   },
   {
@@ -2436,7 +2436,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Internet e Segurança",
     tipo: "videoaula",
     descricao: "Navegadores, e-mail, vírus e proteção.",
-    videoId: "ccyKzXoyjnM",
+    videoId: "9W8-lhRuBMs",
     duracao: 17,
   },
 
@@ -2448,7 +2448,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Interpretação de Textos Jurídicos",
     tipo: "videoaula",
     descricao: "Como interpretar textos complexos em provas de TJ/TRT.",
-    videoId: "fRBCpBQIO5A",
+    videoId: "22iA3PPjr7c",
     duracao: 18,
   },
   {
@@ -2468,7 +2468,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Estruturas Lógicas",
     tipo: "videoaula",
     descricao: "Diagramas lógicos e equivalências.",
-    videoId: "bQUbFCnXA-I",
+    videoId: "IdsesTqgGLI",
     duracao: 19,
   },
   {
@@ -2478,7 +2478,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Análise Combinatória",
     tipo: "videoaula",
     descricao: "Permutação, arranjo e combinação.",
-    videoId: "79cYGI9Aw-w",
+    videoId: "cmZq8h_az1Y",
     duracao: 20,
   },
   {
@@ -2488,7 +2488,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Atos Administrativos",
     tipo: "videoaula",
     descricao: "Conceito, classificação e atributos.",
-    videoId: "JnAwvdD63Xg",
+    videoId: "zrbSAQecQrY",
     duracao: 22,
   },
   {
@@ -2498,7 +2498,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Responsabilidade Civil do Estado",
     tipo: "videoaula",
     descricao: "Teoria objetiva e excludentes.",
-    videoId: "95ARVlEFVWU",
+    videoId: "ePO96xqAWkQ",
     duracao: 18,
   },
   {
@@ -2508,7 +2508,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Organização do Estado",
     tipo: "videoaula",
     descricao: "União, Estados, DF e Municípios.",
-    videoId: "d5WMTN76S1k",
+    videoId: "YlMFApqteEo",
     duracao: 19,
   },
   {
@@ -2518,7 +2518,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Poder Judiciário",
     tipo: "videoaula",
     descricao: "Organização e competências dos tribunais.",
-    videoId: "O1rKEY22YQA",
+    videoId: "trFY3-qIm8k",
     duracao: 21,
   },
 
@@ -2530,7 +2530,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Proposta de Intervenção Nota 1000",
     tipo: "videoaula",
     descricao: "Como fazer uma proposta completa e detalhada.",
-    videoId: "DM9uOh3kbzE",
+    videoId: "V5Sa8EvduoY",
     duracao: 16,
   },
   {
@@ -2540,7 +2540,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Repertório Sociocultural",
     tipo: "videoaula",
     descricao: "Como usar citações, dados e referências.",
-    videoId: "A-uzDgAIO5k",
+    videoId: "R8OAOyQLzYs",
     duracao: 15,
   },
   {
@@ -2550,7 +2550,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Genética e Biotecnologia",
     tipo: "videoaula",
     descricao: "DNA, clonagem, transgênicos.",
-    videoId: "BpBvJzQrAs0",
+    videoId: "bzBlAn04T4g",
     duracao: 19,
   },
   {
@@ -2560,7 +2560,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Eletroquímica",
     tipo: "videoaula",
     descricao: "Pilhas, baterias e eletrólise.",
-    videoId: "2py586t06GM",
+    videoId: "8ybmZ0Svowg",
     duracao: 18,
   },
   {
@@ -2570,7 +2570,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Ondas e Som",
     tipo: "videoaula",
     descricao: "Propriedades ondulatórias.",
-    videoId: "v-YLXKoGMbA",
+    videoId: "WLM6-By0qBg",
     duracao: 17,
   },
   {
@@ -2580,7 +2580,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Movimentos Sociais no Brasil",
     tipo: "videoaula",
     descricao: "MST, movimentos negros, feministas.",
-    videoId: "wnnJSJG1LSk",
+    videoId: "qVKlaY4QoAk",
     duracao: 18,
   },
   {
@@ -2590,7 +2590,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Globalização e Economia",
     tipo: "videoaula",
     descricao: "Mercado global, blocos econômicos.",
-    videoId: "4Bc3KVXJZzA",
+    videoId: "piSlFy_Z6lU",
     duracao: 16,
   },
   {
@@ -2600,7 +2600,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Funções da Linguagem",
     tipo: "videoaula",
     descricao: "Referencial, emotiva, conativa, fática, metalinguística, poética.",
-    videoId: "1vEtlxjv7fk",
+    videoId: "i0N4U3WCtBA",
     duracao: 14,
   },
   {
@@ -2610,7 +2610,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Literatura Contemporânea",
     tipo: "videoaula",
     descricao: "Tendências literárias atuais.",
-    videoId: "DM9uOh3kbzE",
+    videoId: "j2yH13EPnGM",
     duracao: 15,
   },
 
@@ -2622,7 +2622,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Redes de Computadores",
     tipo: "videoaula",
     descricao: "Topologias, protocolos TCP/IP.",
-    videoId: "3vjl1cEo07I",
+    videoId: "yYJunIqJhio",
     duracao: 20,
   },
   {
@@ -2632,7 +2632,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Sistemas Operacionais Linux",
     tipo: "videoaula",
     descricao: "Comandos básicos e estrutura.",
-    videoId: "d5WMTN76S1k",
+    videoId: "_Hk6MmRF-g8",
     duracao: 18,
   },
   {
@@ -2642,7 +2642,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Contratos Administrativos",
     tipo: "videoaula",
     descricao: "Licitação, contratos e convênios.",
-    videoId: "O1rKEY22YQA",
+    videoId: "dPkCh1I0XPY",
     duracao: 21,
   },
 ];
