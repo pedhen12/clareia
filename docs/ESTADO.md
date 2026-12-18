@@ -90,3 +90,33 @@ pedido.
 - CLI da Vercel local está com token inválido (`vercel whoami` falha). Deploy
   funciona pela integração GitHub; para usar a CLI, `vercel login`.
 - Não há memória entre sessões: este arquivo + `git log` são a fonte da verdade.
+
+## Protocolo de checkpoint
+
+Objetivo: sobreviver a compactação de contexto sem depender de memória.
+Não existe medidor confiável de "contexto cheio" — por isso o checkpoint é
+disparado por **marco de trabalho**, não por limite.
+
+**Quando atualizar:**
+
+- antes de começar algo longo (batch, migração, refactor, geração em massa);
+- depois de um push que muda estado;
+- quando uma decisão for tomada, revertida ou adiada;
+- quando descobrir algo que contradiz o que está escrito aqui.
+
+**Como:** entrada de até 5 linhas no topo do Diário — data, o que mudou, qual é
+a próxima ação exata. O que for permanente sobe para as seções de cima.
+
+**Poda:** no máximo 10 entradas; o resto sai. Documento longo ninguém lê.
+
+**Ao retomar:** ler este arquivo, `git log --oneline -10` e conferir se
+produção responde. Se o documento divergir do repo ou do site, **o repo e a
+produção ganham** — e a divergência é o primeiro item a corrigir.
+
+## Diário
+
+### 18/12/2026
+
+- Auditoria de vídeos concluída (313 recolocados), UI nova no ar, CI verde.
+- `docs/ESTADO.md` criado; regra de handoff registrada.
+- Próxima ação: trocar os `.md` de status da raiz por um `README.md` de verdade.
