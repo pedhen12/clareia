@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { data } from "@/lib/data";
+import { lessonPath } from "@/lib/paths";
 
 type FavoriteLesson = {
   lessonId: string;
@@ -100,10 +101,10 @@ export default function FavoritesPage() {
               <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
                 <span className="capitalize">{fav.subject}</span>
                 <span>•</span>
-                <span>{fav.grade}º ano</span>
+                <span>{fav.grade}</span>
               </div>
               <Link
-                href={`/subjects/${fav.subject}/${fav.grade}/${fav.lessonId}`}
+                href={lessonPath(fav.subject, fav.grade, fav.lessonId)}
                 className="inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors"
               >
                 Assistir Aula →

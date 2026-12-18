@@ -1,15 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import { ClientShell } from "@/components/ClientShell";
+import { SUBJECT_INFO, SUBJECT_ORDER } from "@/lib/subject-meta";
+import { getPublicSiteUrl } from "@/lib/site-url";
+
+const siteUrl = getPublicSiteUrl();
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`${siteUrl}/`),
   title: "Clareia — Plataforma Educacional Gratuita",
-  description: "Aprenda matemática, português, história, geografia e inglês com aulas em vídeo, quizzes e um tutor de IA. Gratuito para estudantes brasileiros do 6º ao 9º ano.",
-  keywords: "educação, matemática, português, história, geografia, inglês, ensino fundamental, aulas online, quiz, tutor IA",
+  description: "Aprenda matemática, português, história, geografia, ciências e inglês com aulas em vídeo, quizzes e um tutor de IA. Gratuito para estudantes brasileiros do 6º ao 9º ano.",
+  keywords: "educação, matemática, português, história, geografia, ciências, inglês, ensino fundamental, aulas online, quiz, tutor IA",
   openGraph: {
     title: "Clareia — Plataforma Educacional Gratuita",
     description: "Aprenda com aulas em vídeo, quizzes e tutor de IA. Gratuito para estudantes do 6º ao 9º ano.",
-    url: "https://clareia.vercel.app",
+    url: siteUrl,
     siteName: "Clareia",
     locale: "pt_BR",
     type: "website",
@@ -45,13 +51,20 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Clareia" />
       </head>
-      <body className="bg-slate-950 text-white antialiased">
+      <body className="relative bg-slate-950 text-white antialiased">
+        <a
+          href="#main-content"
+          className="absolute left-4 top-0 z-[100] -translate-y-full rounded-b-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-blue-300"
+        >
+          Ir para o conteúdo
+        </a>
         <Navbar />
-        <div className="min-h-screen flex flex-col">
-          <main className="flex-1">
-            {children}
-          </main>
-          <footer className="border-t border-slate-700 bg-slate-950 mt-12">
+        <ClientShell>
+          <div className="flex min-h-screen flex-col">
+            <main id="main-content" className="flex-1 outline-none" tabIndex={-1}>
+              {children}
+            </main>
+            <footer className="mt-12 border-t border-slate-700 bg-slate-950">
             <div className="max-w-7xl mx-auto px-4 py-12">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
                 {/* Brand */}
@@ -77,6 +90,16 @@ export default function RootLayout({
                       </a>
                     </li>
                     <li>
+                      <a href="/concursos" className="hover:text-blue-400 transition-colors">
+                        Concursos
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/search" className="hover:text-blue-400 transition-colors">
+                        Buscar
+                      </a>
+                    </li>
+                    <li>
                       <a href="/tutor" className="hover:text-blue-400 transition-colors">
                         Tutor de IA
                       </a>
@@ -93,31 +116,19 @@ export default function RootLayout({
                 <div>
                   <h4 className="text-white font-bold mb-4">Matérias</h4>
                   <ul className="space-y-2 text-sm text-slate-400">
-                    <li>
-                      <a href="/subjects/matematica" className="hover:text-blue-400 transition-colors">
-                        📐 Matemática
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/subjects/portugues" className="hover:text-blue-400 transition-colors">
-                        📖 Português
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/subjects/historia" className="hover:text-blue-400 transition-colors">
-                        🏛️ História
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/subjects/geografia" className="hover:text-blue-400 transition-colors">
-                        🌍 Geografia
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/subjects/ingles" className="hover:text-blue-400 transition-colors">
-                        🌐 Inglês
-                      </a>
-                    </li>
+                    {SUBJECT_ORDER.map((key) => {
+                      const s = SUBJECT_INFO[key];
+                      return (
+                        <li key={key}>
+                          <a
+                            href={`/subjects/${key}`}
+                            className="hover:text-blue-400 transition-colors"
+                          >
+                            {s.icon} {s.name}
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
 
@@ -150,7 +161,8 @@ export default function RootLayout({
               </div>
             </div>
           </footer>
-        </div>
+          </div>
+        </ClientShell>
       </body>
     </html>
   );

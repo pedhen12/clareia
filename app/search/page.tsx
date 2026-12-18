@@ -1,56 +1,69 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { data } from "@/lib/data";
+import type { Subject } from "@/lib/types";
+import { SUBJECT_INFO, SUBJECT_ORDER } from "@/lib/subject-meta";
+import { lessonPath } from "@/lib/paths";
+import {
+  getRecentSearches,
+  pushRecentSearch,
+  clearRecentSearches,
+} from "@/lib/recent-searches";
 
-const subjectInfo = {
-  matematica: { name: "Matemática", icon: "📐" },
-  portugues: { name: "Português", icon: "📖" },
-  historia: { name: "História", icon: "🏛️" },
-  geografia: { name: "Geografia", icon: "🌍" },
-  ingles: { name: "Inglês", icon: "🌐" },
-};
-
-export default function SearchPage() {
-  const [searchQuery, setSearchQuery] = useState("");
+function SearchPageContent() {
+  const searchParams = useSearchParams();
+  const qFromUrl = searchParams.get("q") ?? "";
+  const [searchQuery, setSearchQuery] = useState(qFromUrl);
   const [subjectFilter, setSubjectFilter] = useState<string>("all");
   const [gradeFilter, setGradeFilter] = useState<string>("all");
+  const [recent, setRecent] = useState<string[]>([]);
+
+  useEffect(() => {
+    setRecent(getRecentSearches());
+  }, []);
+
+  useEffect(() => {
+    setSearchQuery(qFromUrl);
+  }, [qFromUrl]);
 
   const allLessons = data.flatMap((subjectData) =>
     subjectData.lessons.map((lesson) => ({
       ...lesson,
       subject: subjectData.subject,
-      subjectName: subjectInfo[subjectData.subject as keyof typeof subjectInfo]?.name || subjectData.subject,
-      subjectIcon: subjectInfo[subjectData.subject as keyof typeof subjectInfo]?.icon || "📚",
+      subjectName: SUBJECT_INFO[subjectData.subject as Subject]?.name || subjectData.subject,
+      subjectIcon: SUBJECT_INFO[subjectData.subject as Subject]?.icon || "📚",
       grade: subjectData.grade,
     }))
   );
 
   const filteredLessons = allLessons.filter((lesson) => {
-    // Text search filter
-    const matchesSearch = searchQuery.trim() === "" || 
+    const matchesSearch =
+      searchQuery.trim() === "" ||
       lesson.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       lesson.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       lesson.subjectName.toLowerCase().includes(searchQuery.toLowerCase());
-    
-    // Subject filter
+
     const matchesSubject = subjectFilter === "all" || lesson.subject === subjectFilter;
-    
-    // Grade filter
+
     const matchesGrade = gradeFilter === "all" || lesson.grade === gradeFilter;
-    
+
     return matchesSearch && matchesSubject && matchesGrade;
   });
 
-  const subjectFilters = [
-    { id: "all", name: "Todas", icon: "📚" },
-    { id: "matematica", name: "Matemática", icon: "📐" },
-    { id: "portugues", name: "Português", icon: "📖" },
-    { id: "historia", name: "História", icon: "🏛️" },
-    { id: "geografia", name: "Geografia", icon: "🌍" },
-    { id: "ingles", name: "Inglês", icon: "🌐" },
-  ];
+  const subjectFilters = useMemo(
+    () => [
+      { id: "all", name: "Todas", icon: "📚" },
+      ...SUBJECT_ORDER.map((s) => ({
+        id: s,
+        name: SUBJECT_INFO[s].name,
+        icon: SUBJECT_INFO[s].icon,
+      })),
+    ],
+    []
+  );
 
   const gradeFilters = [
     { id: "all", name: "Todas" },
@@ -64,22 +77,60 @@ export default function SearchPage() {
     <div className="max-w-7xl mx-auto px-4 py-12">
       <div className="mb-8">
         <h1 className="text-4xl font-bold text-white mb-4">🔍 Buscar Aulas</h1>
-        <p className="text-slate-400 mb-6">Pesquise por título, matéria ou tema</p>
-        
-        {/* Search Input */}
-        <div className="relative mb-6">
+        <p className="text-slate-400 mb-6">Pesquise por título, matéria ou tema. Links diretos:{" "}
+          <Link href="/search?q=frações" className="text-blue-400 hover:underline">
+            ?q=frações
+          </Link>
+        </p>
+
+        <div className="relative mb-4">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && searchQuery.trim().length >= 2) {
+                pushRecentSearch(searchQuery);
+                setRecent(getRecentSearches());
+              }
+            }}
             placeholder="Digite o que você quer aprender..."
-            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 pl-12"
+            className="w-full rounded-lg border border-slate-700 bg-slate-800 py-3 pl-12 pr-4 text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
             autoFocus
           />
           <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">🔍</div>
         </div>
+        {recent.length > 0 && (
+          <div className="mb-6 flex flex-wrap items-center gap-2">
+            <span className="text-xs text-slate-500">Recentes:</span>
+            {recent.map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => setSearchQuery(q)}
+                className="rounded-full border border-slate-600 bg-slate-800/80 px-3 py-1 text-xs text-slate-300 transition hover:border-blue-500 hover:text-white"
+              >
+                {q}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                clearRecentSearches();
+                setRecent([]);
+              }}
+              className="text-xs text-slate-500 underline hover:text-slate-300"
+            >
+              Limpar
+            </button>
+          </div>
+        )}
+        <p className="mb-6 text-xs text-slate-500">
+          Atalhos: <kbd className="rounded bg-slate-800 px-1">⌘</kbd>+<kbd className="rounded bg-slate-800 px-1">K</kbd>{" "}
+          ou <kbd className="rounded bg-slate-800 px-1">Ctrl</kbd>+<kbd className="rounded bg-slate-800 px-1">K</kbd>, ou{" "}
+          <kbd className="rounded bg-slate-800 px-1">/</kbd> em qualquer página (fora de campos de texto).
+        </p>
 
-        {/* Subject Filters */}
         <div className="mb-4">
           <p className="text-sm text-slate-400 mb-2">Matéria</p>
           <div className="flex flex-wrap gap-2">
@@ -99,7 +150,6 @@ export default function SearchPage() {
           </div>
         </div>
 
-        {/* Grade Filters */}
         <div>
           <p className="text-sm text-slate-400 mb-2">Série</p>
           <div className="flex flex-wrap gap-2">
@@ -120,7 +170,6 @@ export default function SearchPage() {
         </div>
       </div>
 
-      {/* Results */}
       {searchQuery.trim() === "" && subjectFilter === "all" && gradeFilter === "all" ? (
         <div className="text-center py-12">
           <div className="text-6xl mb-4">📚</div>
@@ -141,7 +190,7 @@ export default function SearchPage() {
             {filteredLessons.map((lesson) => (
               <Link
                 key={`${lesson.subject}-${lesson.grade}-${lesson.id}`}
-                href={`/subjects/${lesson.subject}/${lesson.grade}/${lesson.id}`}
+                href={lessonPath(lesson.subject, lesson.grade, lesson.id)}
                 className="group block"
               >
                 <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 transition-all duration-300 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10">
@@ -173,5 +222,17 @@ export default function SearchPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="max-w-7xl mx-auto px-4 py-24 text-center text-slate-400">Carregando busca…</div>
+      }
+    >
+      <SearchPageContent />
+    </Suspense>
   );
 }

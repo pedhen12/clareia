@@ -13,7 +13,7 @@ export function AiTutor() {
     {
       role: "assistant",
       content:
-        "Olá! Sou seu assistente educacional. Sinta-se à vontade para fazer perguntas sobre matemática, português, história, geografia ou inglês. Estou aqui para ajudá-lo! 📚",
+        "Olá! Sou seu assistente educacional. Sinta-se à vontade para fazer perguntas sobre matemática, português, história, geografia, ciências ou inglês. Estou aqui para ajudá-lo! 📚",
     },
   ]);
   const [input, setInput] = useState("");

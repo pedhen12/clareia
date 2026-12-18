@@ -3,16 +3,11 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { data } from "@/lib/data";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuizAttempts } from "@/hooks/useQuizAttempts";
-
-const subjectInfo = {
-  matematica: { name: "Matemática", icon: "📐" },
-  portugues: { name: "Português", icon: "📖" },
-  historia: { name: "História", icon: "🏛️" },
-  geografia: { name: "Geografia", icon: "🌍" },
-  ingles: { name: "Inglês", icon: "🌐" },
-};
+import type { Subject } from "@/lib/types";
+import { SUBJECT_INFO } from "@/lib/subject-meta";
+import { lessonPath, subjectGradePath } from "@/lib/paths";
 
 interface AnswerFeedback {
   show: boolean;
@@ -25,7 +20,7 @@ export default function QuizPage() {
   const subject = params.subject as string;
   const grade = decodeURIComponent(params.grade as string);
   const lessonId = params.lesson as string;
-  const info = subjectInfo[subject as keyof typeof subjectInfo];
+  const info = SUBJECT_INFO[subject as Subject];
 
   const { saveQuizAttempt } = useQuizAttempts();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -34,18 +29,54 @@ export default function QuizPage() {
   const [score, setScore] = useState(0);
   const [feedback, setFeedback] = useState<AnswerFeedback>({ show: false, isCorrect: false, questionIndex: -1 });
   const [confirmedAnswers, setConfirmedAnswers] = useState<Set<number>>(new Set());
+  const confirmedRef = useRef(confirmedAnswers);
+  const questionIndexRef = useRef(currentQuestionIndex);
+
+  useEffect(() => {
+    confirmedRef.current = confirmedAnswers;
+  }, [confirmedAnswers]);
+
+  useEffect(() => {
+    questionIndexRef.current = currentQuestionIndex;
+  }, [currentQuestionIndex]);
 
   const subjectData = data.find((d) => d.subject === subject && d.grade === grade);
   const quizzes = subjectData?.quizzes.filter((q) => q.lessonId === lessonId) || [];
   const currentQuestion = quizzes[currentQuestionIndex];
 
   const handleSelectAnswer = (optionIndex: number) => {
-    if (!showResults && !confirmedAnswers.has(currentQuestionIndex)) {
-      const newAnswers = [...selectedAnswers];
-      newAnswers[currentQuestionIndex] = optionIndex;
-      setSelectedAnswers(newAnswers);
+    if (!showResults && !confirmedRef.current.has(questionIndexRef.current)) {
+      setSelectedAnswers((prev) => {
+        const newAnswers = [...prev];
+        newAnswers[currentQuestionIndex] = optionIndex;
+        return newAnswers;
+      });
     }
   };
+
+  useEffect(() => {
+    if (showResults || !currentQuestion) return;
+    const opts = currentQuestion.options.length;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
+      if (confirmedRef.current.has(questionIndexRef.current)) return;
+      const n = e.key;
+      if (!/^[1-9]$/.test(n)) return;
+      const idx = parseInt(n, 10) - 1;
+      if (idx >= 0 && idx < opts) {
+        e.preventDefault();
+        if (!showResults) {
+          setSelectedAnswers((prev) => {
+            const next = [...prev];
+            next[questionIndexRef.current] = idx;
+            return next;
+          });
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showResults, currentQuestion, currentQuestionIndex]);
 
   const handleConfirmAnswer = () => {
     const isCorrect = selectedAnswers[currentQuestionIndex] === currentQuestion?.correctAnswer;
@@ -105,7 +136,7 @@ export default function QuizPage() {
     <div className="max-w-4xl mx-auto px-4 py-12">
       <div className="mb-8">
         <Link
-          href={`/subjects/${subject}/${grade}/${lessonId}`}
+          href={lessonPath(subject, grade, lessonId)}
           className="text-blue-400 hover:text-blue-300 transition-colors mb-4 inline-block"
         >
           ← Voltar
@@ -147,7 +178,12 @@ export default function QuizPage() {
             </h2>
 
             {/* Options */}
-            <div className="space-y-3 mb-6">
+            <p className="mb-3 text-xs text-slate-500">
+              Dica: use as teclas <kbd className="rounded bg-slate-900 px-1">1</kbd>–
+              <kbd className="rounded bg-slate-900 px-1">{Math.min(9, currentQuestion.options.length)}</kbd> para
+              escolher a alternativa.
+            </p>
+            <div className="mb-6 space-y-3">
               {currentQuestion.options.map((option, index) => (
                 <button
                   key={index}
@@ -160,16 +196,19 @@ export default function QuizPage() {
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
                         selectedAnswers[currentQuestionIndex] === index
                           ? "border-blue-500 bg-blue-500"
                           : "border-slate-500"
                       }`}
                     >
                       {selectedAnswers[currentQuestionIndex] === index && (
-                        <span className="text-white text-sm">✓</span>
+                        <span className="text-sm text-white">✓</span>
                       )}
                     </div>
+                    <span className="font-mono text-xs text-slate-500 tabular-nums">
+                      {index + 1}.
+                    </span>
                     {option}
                   </div>
                 </button>
@@ -345,7 +384,7 @@ export default function QuizPage() {
           {/* Actions */}
           <div className="flex gap-3">
             <Link
-              href={`/subjects/${subject}/${grade}`}
+              href={subjectGradePath(subject, grade)}
               className="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-lg transition-colors text-center"
             >
               ← Voltar às Aulas

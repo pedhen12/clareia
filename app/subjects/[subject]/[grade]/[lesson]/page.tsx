@@ -7,21 +7,17 @@ import { useEffect, useState } from "react";
 import PomodoroTimer from "@/components/PomodoroTimer";
 import AchievementToast from "@/components/AchievementToast";
 import { useCompletedLessons } from "@/hooks/useCompletedLessons";
-
-const subjectInfo = {
-  matematica: { name: "Matemática", icon: "📐" },
-  portugues: { name: "Português", icon: "📖" },
-  historia: { name: "História", icon: "🏛️" },
-  geografia: { name: "Geografia", icon: "🌍" },
-  ingles: { name: "Inglês", icon: "🌐" },
-};
+import type { Subject } from "@/lib/types";
+import { SUBJECT_INFO } from "@/lib/subject-meta";
+import { lessonPath, subjectGradePath } from "@/lib/paths";
+import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 
 export default function LessonPage() {
   const params = useParams();
   const subject = params.subject as string;
   const grade = decodeURIComponent(params.grade as string);
   const lessonId = params.lesson as string;
-  const info = subjectInfo[subject as keyof typeof subjectInfo];
+  const info = SUBJECT_INFO[subject as Subject];
 
   const { completedLessons, completeLesson, isLessonCompleted } = useCompletedLessons();
   const [videoError, setVideoError] = useState(false);
@@ -30,6 +26,8 @@ export default function LessonPage() {
   const [isFavorite, setIsFavorite] = useState(false);
   const [note, setNote] = useState("");
   const [notesSaved, setNotesSaved] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+  const [shareHint, setShareHint] = useState<"idle" | "shared">("idle");
 
   const subjectData = data.find((d) => d.subject === subject && d.grade === grade);
   const lesson = subjectData?.lessons.find((l) => l.id === lessonId);
@@ -42,7 +40,7 @@ export default function LessonPage() {
   useEffect(() => {
     // Save last visited lesson
     if (lesson) {
-      localStorage.setItem('last_lesson', `/subjects/${subject}/${grade}/${lessonId}`);
+      localStorage.setItem('last_lesson', lessonPath(subject, grade, lessonId));
       localStorage.setItem('last_lesson_title', lesson.title);
       
       // Add to watch history
@@ -105,7 +103,7 @@ export default function LessonPage() {
   };
 
   const handleLessonComplete = async () => {
-    const result = await completeLesson(lessonId);
+    const result = await completeLesson(lessonId, { subject, grade });
     
     if (result.success && !result.alreadyCompleted) {
       // Check for achievements
@@ -163,6 +161,27 @@ export default function LessonPage() {
     );
   }
 
+  const shareLesson = async () => {
+    const url =
+      typeof window !== "undefined"
+        ? `${window.location.origin}${lessonPath(subject, grade, lessonId)}`
+        : "";
+    const nav = typeof navigator !== "undefined" ? navigator : null;
+    if (nav?.share) {
+      try {
+        await nav.share({
+          title: `${lesson.title} — Clareia`,
+          text: lesson.description,
+          url,
+        });
+        setShareHint("shared");
+        setTimeout(() => setShareHint("idle"), 2000);
+      } catch {
+        /* usuário cancelou ou falhou */
+      }
+    }
+  };
+
   return (
     <>
       <AchievementToast 
@@ -170,24 +189,63 @@ export default function LessonPage() {
         show={showAchievement} 
         onClose={() => setShowAchievement(false)} 
       />
+      <BreadcrumbNav
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Matérias", href: "/subjects" },
+          { label: info?.name ?? subject, href: `/subjects/${subject}` },
+          { label: grade, href: subjectGradePath(subject, grade) },
+          { label: lesson.title },
+        ]}
+      />
       <div className="max-w-7xl mx-auto px-4 py-12">
       <div className="mb-8">
         <Link
-          href={`/subjects/${subject}/${grade}`}
+          href={subjectGradePath(subject, grade)}
           className="text-blue-400 hover:text-blue-300 transition-colors mb-4 inline-block"
         >
           ← Voltar
         </Link>
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex-1 min-w-0">
             <h1 className="text-4xl font-bold text-white mb-2">
               {info?.icon} {lesson.title}
             </h1>
             <p className="text-slate-400">{lesson.description}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={async () => {
+                  const url =
+                    typeof window !== "undefined"
+                      ? `${window.location.origin}${lessonPath(subject, grade, lessonId)}`
+                      : "";
+                  try {
+                    await navigator.clipboard.writeText(url);
+                    setLinkCopied(true);
+                    setTimeout(() => setLinkCopied(false), 2000);
+                  } catch {
+                    prompt("Copie o link:", url);
+                  }
+                }}
+                className="rounded-lg border border-slate-600 bg-slate-800 px-3 py-1.5 text-sm text-slate-200 transition hover:border-blue-500 hover:text-white"
+              >
+                {linkCopied ? "✓ Copiado!" : "🔗 Copiar link da aula"}
+              </button>
+              {typeof navigator !== "undefined" && typeof navigator.share === "function" && (
+                <button
+                  type="button"
+                  onClick={shareLesson}
+                  className="rounded-lg border border-slate-600 bg-slate-800 px-3 py-1.5 text-sm text-slate-200 transition hover:border-emerald-500 hover:text-white"
+                >
+                  {shareHint === "shared" ? "✓ Enviado!" : "📤 Compartilhar"}
+                </button>
+              )}
+            </div>
           </div>
           <button 
             onClick={toggleFavorite}
-            className={`text-3xl transition-all transform hover:scale-110 ${
+            className={`shrink-0 text-3xl transition-all transform hover:scale-110 ${
               isFavorite ? 'text-red-500' : 'text-slate-500 hover:text-red-400'
             }`}
             title={isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
@@ -201,9 +259,9 @@ export default function LessonPage() {
         <div className="lg:col-span-2">
           {/* Video Player */}
           <div className="bg-slate-800 border border-slate-700 rounded-lg overflow-hidden mb-6">
-            <div className="aspect-video bg-black">
+            <div className="relative aspect-video w-full overflow-hidden bg-black">
               {videoError ? (
-                <div className="aspect-video bg-slate-900 flex flex-col items-center justify-center gap-4">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-slate-900">
                   <div className="text-5xl">📺</div>
                   <p className="text-white font-bold">Vídeo indisponível no player</p>
                   <a 
@@ -217,15 +275,14 @@ export default function LessonPage() {
                 </div>
               ) : (
                 <iframe
-                  width="100%"
-                  height="100%"
-                  src={`https://www.youtube.com/embed/${lesson.videoId}?rel=0&modestbranding=1`}
+                  className="absolute inset-0 h-full w-full border-0"
+                  src={`https://www.youtube.com/embed/${lesson.videoId}?rel=0&modestbranding=1&playsinline=1`}
                   title={lesson.title}
-                  frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
+                  loading="lazy"
                   onError={() => setVideoError(true)}
-                ></iframe>
+                />
               )}
             </div>
             <div className="text-center mt-2">
@@ -265,7 +322,7 @@ export default function LessonPage() {
             </button>
 
             <Link
-              href={`/subjects/${subject}/${grade}/${lessonId}/quiz`}
+              href={lessonPath(subject, grade, lessonId, "/quiz")}
               className="block w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-lg transition-colors text-center"
             >
               Ir para Quiz →
@@ -354,7 +411,7 @@ export default function LessonPage() {
             {relatedLessons.map((nextLesson) => (
               <Link
                 key={nextLesson.id}
-                href={`/subjects/${subject}/${grade}/${nextLesson.id}`}
+                href={lessonPath(subject, grade, nextLesson.id)}
                 className="group block"
               >
                 <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 transition-all duration-300 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10">

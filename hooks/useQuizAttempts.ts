@@ -7,7 +7,7 @@ export interface QuizAttempt {
   lesson_id: string;
   score: number;
   total_questions: number;
-  completed_at: string;
+  attempted_at: string;
 }
 
 export function useQuizAttempts() {
@@ -73,7 +73,7 @@ export function useQuizAttempts() {
         .from('quiz_attempts')
         .select('*')
         .eq('user_id', user.id)
-        .order('completed_at', { ascending: false });
+        .order('attempted_at', { ascending: false });
 
       if (lessonId) {
         query = query.eq('lesson_id', lessonId);

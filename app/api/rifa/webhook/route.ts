@@ -24,6 +24,20 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (!stripe) {
+    return NextResponse.json(
+      { error: 'Stripe não configurado' },
+      { status: 503 }
+    );
+  }
+
+  if (!supabase) {
+    return NextResponse.json(
+      { error: 'Banco de dados não configurado' },
+      { status: 503 }
+    );
+  }
+
   let event;
 
   try {

@@ -4,20 +4,16 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { data } from "@/lib/data";
 import { useState, useEffect } from "react";
-
-const subjectInfo = {
-  matematica: { name: "Matemática", icon: "📐" },
-  portugues: { name: "Português", icon: "📖" },
-  historia: { name: "História", icon: "🏛️" },
-  geografia: { name: "Geografia", icon: "🌍" },
-  ingles: { name: "Inglês", icon: "🌐" },
-};
+import type { Subject } from "@/lib/types";
+import { SUBJECT_INFO } from "@/lib/subject-meta";
+import { lessonPath } from "@/lib/paths";
+import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 
 export default function GradeLessonsPage() {
   const params = useParams();
   const subject = params.subject as string;
   const grade = decodeURIComponent(params.grade as string);
-  const info = subjectInfo[subject as keyof typeof subjectInfo];
+  const info = SUBJECT_INFO[subject as Subject];
 
   const subjectData = data.find((d) => d.subject === subject && d.grade === grade);
   const lessons = subjectData?.lessons || [];
@@ -31,19 +27,14 @@ export default function GradeLessonsPage() {
 
   return (
     <>
-      <div className="bg-slate-900 border-b border-slate-700">
-        <div className="max-w-7xl mx-auto px-4 py-3">
-          <nav className="flex items-center gap-2 text-sm text-slate-400">
-            <Link href="/" className="hover:text-blue-400 transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/subjects" className="hover:text-blue-400 transition-colors">Matérias</Link>
-            <span>/</span>
-            <Link href={`/subjects/${subject}`} className="hover:text-blue-400 transition-colors">{info?.name}</Link>
-            <span>/</span>
-            <span className="text-white">{grade}</span>
-          </nav>
-        </div>
-      </div>
+      <BreadcrumbNav
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Matérias", href: "/subjects" },
+          { label: info?.name ?? subject, href: `/subjects/${subject}` },
+          { label: grade },
+        ]}
+      />
       <div className="max-w-7xl mx-auto px-4 py-12">
       <div className="mb-8">
         <Link
@@ -62,7 +53,7 @@ export default function GradeLessonsPage() {
         {lessons.map((lesson, index) => (
           <Link
             key={lesson.id}
-            href={`/subjects/${subject}/${grade}/${lesson.id}`}
+            href={lessonPath(subject, grade, lesson.id)}
             className="group block"
           >
             <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 transition-all duration-300 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10">

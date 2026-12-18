@@ -24,6 +24,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (!stripe) {
+      return NextResponse.json(
+        { error: 'Pagamento não configurado' },
+        { status: 503 }
+      );
+    }
+
+    if (!supabase) {
+      return NextResponse.json(
+        { error: 'Banco de dados não configurado' },
+        { status: 503 }
+      );
+    }
+
     // Criar sessão Stripe
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],

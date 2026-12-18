@@ -3,11 +3,21 @@
 import Link from "next/link";
 import { CATEGORIAS_INFO, type CategoriaConcurso } from "@/lib/concursos-data";
 import { useEffect, useState } from "react";
+import {
+  getLastConcursoVideo,
+  type LastConcursoVideo,
+} from "@/lib/concurso-recent";
+import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 
 export default function ConcursosPage() {
   const [questoesResolvidas, setQuestoesResolvidas] = useState(0);
   const [simuladosFeitos, setSimuladosFeitos] = useState(0);
   const [tempoEstudo, setTempoEstudo] = useState(0);
+  const [ultimoVideo, setUltimoVideo] = useState<LastConcursoVideo | null>(null);
+
+  useEffect(() => {
+    setUltimoVideo(getLastConcursoVideo());
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -27,7 +37,18 @@ export default function ConcursosPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white">
+      <BreadcrumbNav
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Concursos" },
+        ]}
+      />
       <div className="max-w-7xl mx-auto px-4 py-12">
+        <p className="mb-6 text-center text-xs text-slate-500">
+          Dica: pressione{" "}
+          <kbd className="rounded border border-slate-600 bg-slate-800 px-1 font-mono text-[10px] text-slate-400">?</kbd>{" "}
+          no teclado para ver atalhos (fora de campos de texto).
+        </p>
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-yellow-400 via-purple-400 to-green-400 bg-clip-text text-transparent">
@@ -70,6 +91,21 @@ export default function ConcursosPage() {
             </div>
           </div>
         </div>
+
+        {ultimoVideo && (
+          <Link
+            href={ultimoVideo.href}
+            className="mb-10 block rounded-xl border border-amber-500/40 bg-gradient-to-r from-amber-900/35 to-orange-900/35 p-5 transition hover:border-amber-400 hover:from-amber-800/45 hover:to-orange-800/45"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wide text-amber-200/90">
+              Continuar de onde parou
+            </p>
+            <p className="mt-1 text-lg font-bold text-white line-clamp-2">
+              {ultimoVideo.title}
+            </p>
+            <p className="mt-2 text-sm text-amber-100/80">Retomar videoaula →</p>
+          </Link>
+        )}
 
         {/* Categorias */}
         <div>

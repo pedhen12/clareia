@@ -1,44 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { ProgressBar } from "@/components/ProgressBar";
 import { useProfile } from "@/hooks/useProfile";
 import { useCompletedLessons } from "@/hooks/useCompletedLessons";
-
-const subjectInfo = {
-  matematica: {
-    name: "Matemática",
-    description: "Álgebra, geometria, estatística e mais",
-    icon: "📐",
-    color: "from-blue-600 to-blue-700",
-  },
-  portugues: {
-    name: "Português",
-    description: "Literatura, gramática e interpretação",
-    icon: "📖",
-    color: "from-green-600 to-green-700",
-  },
-  historia: {
-    name: "História",
-    description: "História do Brasil e do mundo",
-    icon: "🏛️",
-    color: "from-amber-600 to-amber-700",
-  },
-  geografia: {
-    name: "Geografia",
-    description: "Clima, continentes e demografia",
-    icon: "🌍",
-    color: "from-emerald-600 to-emerald-700",
-  },
-  ingles: {
-    name: "Inglês",
-    description: "Vocabulário e gramática inglesa",
-    icon: "🌐",
-    color: "from-purple-600 to-purple-700",
-  },
-};
+import { data } from "@/lib/data";
+import { SUBJECT_INFO, SUBJECT_ORDER } from "@/lib/subject-meta";
+import { pickRandomLessonPath } from "@/lib/random-lesson";
 
 export default function Home() {
   const router = useRouter();
@@ -46,6 +16,7 @@ export default function Home() {
   const { completedLessons } = useCompletedLessons();
   const [lastLesson, setLastLesson] = useState("");
   const [lastLessonTitle, setLastLessonTitle] = useState("");
+  const [surpriseHref, setSurpriseHref] = useState<string | null>(null);
 
   useEffect(() => {
     const userProfile = localStorage.getItem("user_profile");
@@ -55,15 +26,15 @@ export default function Home() {
     }
     setLastLesson(localStorage.getItem("last_lesson") || "");
     setLastLessonTitle(localStorage.getItem("last_lesson_title") || "");
+    setSurpriseHref(pickRandomLessonPath());
   }, [router]);
 
-  const subjects = [
-    "matematica",
-    "portugues",
-    "historia",
-    "geografia",
-    "ingles",
-  ] as const;
+  const subjects = SUBJECT_ORDER;
+
+  const totalLessons = useMemo(
+    () => data.reduce((sum, block) => sum + block.lessons.length, 0),
+    []
+  );
 
   return (
     <>
@@ -102,8 +73,8 @@ export default function Home() {
       {/* Stats Bar */}
       <div className="bg-slate-900 border-y border-slate-700">
         <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div><p className="text-3xl font-bold text-blue-400">80+</p><p className="text-slate-400 text-sm">Aulas</p></div>
-          <div><p className="text-3xl font-bold text-green-400">5</p><p className="text-slate-400 text-sm">Matérias</p></div>
+          <div><p className="text-3xl font-bold text-blue-400">{totalLessons}+</p><p className="text-slate-400 text-sm">Aulas</p></div>
+          <div><p className="text-3xl font-bold text-green-400">{subjects.length}</p><p className="text-slate-400 text-sm">Matérias</p></div>
           <div><p className="text-3xl font-bold text-purple-400">4</p><p className="text-slate-400 text-sm">Séries</p></div>
           <div><p className="text-3xl font-bold text-yellow-400">24/7</p><p className="text-slate-400 text-sm">Tutor de IA</p></div>
         </div>
@@ -112,6 +83,48 @@ export default function Home() {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 py-12">
         <ProgressBar />
+
+        <div className="mb-6 mt-2 grid gap-3 sm:grid-cols-2">
+          <Link
+            href="/search"
+            className="flex items-center justify-between gap-3 rounded-lg border border-slate-600 bg-slate-800/60 px-4 py-3 text-sm text-slate-300 transition hover:border-blue-500/50 hover:text-white"
+          >
+            <span>
+              <strong className="text-white">🔍 Busca rápida:</strong> ache qualquer aula por tema ou matéria. Atalhos{" "}
+              <kbd className="rounded border border-slate-600 bg-slate-900 px-1 font-mono text-[10px]">⌘K</kbd>
+              , <kbd className="rounded border border-slate-600 bg-slate-900 px-1 font-mono text-[10px]">/</kbd>{" "}
+              ou <kbd className="rounded border border-slate-600 bg-slate-900 px-1 font-mono text-[10px]">?</kbd>{" "}
+              (lista completa).
+            </span>
+            <span className="shrink-0 text-blue-400">→</span>
+          </Link>
+          <Link
+            href="/perfil#backup-local"
+            className="flex items-center justify-between gap-3 rounded-lg border border-slate-600 bg-slate-800/60 px-4 py-3 text-sm text-slate-300 transition hover:border-blue-500/50 hover:text-white"
+          >
+            <span>
+              <strong className="text-white">💾 Backup:</strong> salve seu progresso em um arquivo (JSON) no Perfil — útil ao trocar de aparelho.
+            </span>
+            <span className="shrink-0 text-blue-400">→</span>
+          </Link>
+        </div>
+
+        {surpriseHref && (
+          <Link
+            href={surpriseHref}
+            className="mb-8 mt-8 block rounded-xl border border-amber-500/40 bg-gradient-to-r from-amber-900/40 to-orange-900/40 p-6 transition hover:border-amber-400 hover:from-amber-800/50 hover:to-orange-800/50"
+          >
+            <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:justify-between sm:text-left">
+              <div>
+                <h3 className="text-xl font-bold text-white">🎲 Surpreenda-me</h3>
+                <p className="mt-1 text-sm text-amber-100/90">
+                  Abrir uma aula aleatória do Ensino Fundamental — descubra algo novo hoje.
+                </p>
+              </div>
+              <span className="shrink-0 text-2xl font-bold text-amber-300">→</span>
+            </div>
+          </Link>
+        )}
 
         {/* Concursos CTA - Novo */}
         <Link href="/concursos" className="block mb-8 mt-8">
@@ -198,7 +211,7 @@ export default function Home() {
         <h2 className="text-3xl font-bold text-white mb-8 mt-8">Escolha uma Matéria</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {subjects.map((subject) => {
-            const info = subjectInfo[subject];
+            const info = SUBJECT_INFO[subject];
             return (
               <Link
                 key={subject}

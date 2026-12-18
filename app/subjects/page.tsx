@@ -2,43 +2,10 @@
 
 import Link from "next/link";
 import { data } from "@/lib/data";
-
-const subjectInfo = {
-  matematica: {
-    name: "Matemática",
-    description: "Álgebra, geometria, estatística e mais",
-    icon: "📐",
-  },
-  portugues: {
-    name: "Português",
-    description: "Literatura, gramática e interpretação",
-    icon: "📖",
-  },
-  historia: {
-    name: "História",
-    description: "História do Brasil e do mundo",
-    icon: "🏛️",
-  },
-  geografia: {
-    name: "Geografia",
-    description: "Clima, continentes e demografia",
-    icon: "🌍",
-  },
-  ingles: {
-    name: "Inglês",
-    description: "Vocabulário e gramática inglesa",
-    icon: "🌐",
-  },
-};
+import { SUBJECT_INFO, SUBJECT_ORDER } from "@/lib/subject-meta";
 
 export default function SubjectsPage() {
-  const subjects = [
-    "matematica",
-    "portugues",
-    "historia",
-    "geografia",
-    "ingles",
-  ] as const;
+  const subjects = SUBJECT_ORDER;
 
   return (
     <div className="min-h-screen bg-slate-950">
@@ -54,7 +21,7 @@ export default function SubjectsPage() {
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {subjects.map((subject) => {
-            const info = subjectInfo[subject];
+            const info = SUBJECT_INFO[subject];
             const lessonCount = data.filter(d => d.subject === subject).reduce((acc, d) => acc + d.lessons.length, 0);
             return (
               <Link key={subject} href={`/subjects/${subject}`} className="group block">

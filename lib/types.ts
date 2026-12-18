@@ -1,4 +1,4 @@
-export type Subject = "matematica" | "portugues" | "historia" | "geografia" | "ingles";
+export type Subject = "matematica" | "portugues" | "historia" | "geografia" | "ciencias" | "ingles";
 export type Grade = "6º ano" | "7º ano" | "8º ano" | "9º ano";
 
 export interface Lesson {

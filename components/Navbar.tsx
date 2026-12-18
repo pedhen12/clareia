@@ -63,8 +63,11 @@ export default function Navbar() {
           <Link href="/concursos" className={getLinkClasses("/concursos")}>
             🎓 Concursos
           </Link>
-          <Link href="/search" className={getLinkClasses("/search")}>
-            🔍 Buscar
+          <Link href="/search" className={`${getLinkClasses("/search")} inline-flex items-center gap-2`}>
+            <span>🔍 Buscar</span>
+            <kbd className="hidden rounded border border-slate-600 bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-normal text-slate-400 lg:inline">
+              ⌘K
+            </kbd>
           </Link>
           <Link href="/tutor" className={getLinkClasses("/tutor")}>
             🤖 IA

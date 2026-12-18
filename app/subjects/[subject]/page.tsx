@@ -3,44 +3,17 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { data } from "@/lib/data";
-
-const subjectInfo = {
-  matematica: { 
-    name: "Matemática", 
-    icon: "🔢",
-    color: "from-blue-600 to-blue-700",
-    description: "Aprenda álgebra, geometria, estatística e muito mais"
-  },
-  portugues: { 
-    name: "Português", 
-    icon: "📖",
-    color: "from-green-600 to-green-700",
-    description: "Domine literatura, gramática e interpretação de textos"
-  },
-  historia: { 
-    name: "História", 
-    icon: "🏛️",
-    color: "from-amber-600 to-amber-700",
-    description: "Explore a história do Brasil e do mundo"
-  },
-  geografia: { 
-    name: "Geografia", 
-    icon: "🌍",
-    color: "from-emerald-600 to-emerald-700",
-    description: "Aprenda sobre clima, continentes e demografia"
-  },
-  ingles: { 
-    name: "Inglês", 
-    icon: "🌐",
-    color: "from-purple-600 to-purple-700",
-    description: "Desenvolva habilidades em vocabulário e gramática inglesa"
-  },
-};
+import type { Subject } from "@/lib/types";
+import { SUBJECT_GRADIENT, SUBJECT_INFO } from "@/lib/subject-meta";
+import { subjectGradePath } from "@/lib/paths";
 
 export default function SubjectsPage() {
   const params = useParams();
   const subject = params.subject as string;
-  const info = subjectInfo[subject as keyof typeof subjectInfo];
+  const meta = SUBJECT_INFO[subject as Subject];
+  const info = meta
+    ? { ...meta, color: SUBJECT_GRADIENT[subject as Subject] }
+    : undefined;
 
   const grades = ["6º ano", "7º ano", "8º ano", "9º ano"] as const;
   const availableGrades = data
@@ -100,7 +73,7 @@ export default function SubjectsPage() {
                 key={grade}
                 href={
                   hasContent
-                    ? `/subjects/${subject}/${grade}`
+                    ? subjectGradePath(subject, grade)
                     : "#"
                 }
                 className={hasContent ? "group block" : ""}

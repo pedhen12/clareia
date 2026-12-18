@@ -5,14 +5,11 @@ import Link from "next/link";
 import { data } from "@/lib/data";
 import { useProfile } from "@/hooks/useProfile";
 import { useCompletedLessons } from "@/hooks/useCompletedLessons";
-
-const subjectInfo = {
-  matematica: { name: "Matemática", icon: "📐" },
-  portugues: { name: "Português", icon: "📖" },
-  historia: { name: "História", icon: "🏛️" },
-  geografia: { name: "Geografia", icon: "🌍" },
-  ingles: { name: "Inglês", icon: "🌐" },
-};
+import type { Subject } from "@/lib/types";
+import { SUBJECT_INFO, SUBJECT_ORDER } from "@/lib/subject-meta";
+import { lessonPath } from "@/lib/paths";
+import { getPublicSiteUrl } from "@/lib/site-url";
+import { LocalDataBackup } from "@/components/LocalDataBackup";
 
 export default function PerfilPage() {
   const { profile, updateProfile } = useProfile();
@@ -38,7 +35,7 @@ export default function PerfilPage() {
   };
 
   const handleShareProgress = async () => {
-    const text = `🎓 Estou estudando no Clareia! Já completei ${completedLessons.length} aulas e tenho ${profile?.points || 0} pontos! Acesse: clareia-theta.vercel.app`;
+    const text = `🎓 Estou estudando no Clareia! Já completei ${completedLessons.length} aulas e tenho ${profile?.points || 0} pontos! ${getPublicSiteUrl()}`;
     
     try {
       await navigator.clipboard.writeText(text);
@@ -91,8 +88,7 @@ export default function PerfilPage() {
 
   // Calculate progress per subject
   const calculateSubjectProgress = () => {
-    const subjects = ['matematica', 'portugues', 'historia', 'geografia', 'ingles'];
-    return subjects.map(subject => {
+    return SUBJECT_ORDER.map((subject) => {
       const subjectLessons = data
         .filter(d => d.subject === subject)
         .flatMap(d => d.lessons);
@@ -106,8 +102,8 @@ export default function PerfilPage() {
       
       return {
         subject,
-        name: subjectInfo[subject as keyof typeof subjectInfo].name,
-        icon: subjectInfo[subject as keyof typeof subjectInfo].icon,
+        name: SUBJECT_INFO[subject].name,
+        icon: SUBJECT_INFO[subject].icon,
         completed: completedCount,
         total: totalLessons,
         percentage,
@@ -147,8 +143,8 @@ export default function PerfilPage() {
     subjectData.lessons.map((lesson) => ({
       ...lesson,
       subject: subjectData.subject,
-      subjectName: subjectInfo[subjectData.subject as keyof typeof subjectInfo]?.name || subjectData.subject,
-      subjectIcon: subjectInfo[subjectData.subject as keyof typeof subjectInfo]?.icon || "📚",
+      subjectName: SUBJECT_INFO[subjectData.subject as Subject]?.name || subjectData.subject,
+      subjectIcon: SUBJECT_INFO[subjectData.subject as Subject]?.icon || "📚",
       grade: subjectData.grade,
     }))
   );
@@ -275,8 +271,18 @@ export default function PerfilPage() {
               >
                 {showCopied ? "Copiado! ✓" : "📤 Compartilhar Progresso"}
               </button>
+              <Link
+                href="/perfil#backup-local"
+                className="block w-full border border-slate-500 bg-slate-700/80 py-3 text-center font-bold text-white transition-colors hover:bg-slate-600 rounded-lg"
+              >
+                💾 Ir para backup (JSON)
+              </Link>
             </div>
           </div>
+        </div>
+
+        <div className="mb-8">
+          <LocalDataBackup />
         </div>
 
         {/* Weekly Progress Chart */}
@@ -308,14 +314,14 @@ export default function PerfilPage() {
               {watchHistory.map((item, idx) => (
                 <Link
                   key={idx}
-                  href={`/subjects/${item.subject}/${item.grade}/${item.lessonId}`}
+                  href={lessonPath(item.subject, item.grade, item.lessonId)}
                   className="block bg-slate-700/50 border border-slate-600 rounded-lg p-4 hover:border-blue-500 transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
                       <p className="font-bold text-white">{item.title}</p>
                       <p className="text-xs text-slate-400 mt-1 capitalize">
-                        {item.subject} • {item.grade}º ano
+                        {item.subject} • {item.grade}
                       </p>
                     </div>
                     <div className="text-blue-400">→</div>
@@ -393,7 +399,7 @@ export default function PerfilPage() {
               {completedLessonDetails.slice(-5).reverse().map((lesson) => (
                 <Link
                   key={lesson.id}
-                  href={`/subjects/${lesson.subject}/${lesson.grade}/${lesson.id}`}
+                  href={lessonPath(lesson.subject, lesson.grade, lesson.id)}
                   className="block bg-slate-700/50 border border-slate-600 rounded-lg p-4 hover:border-blue-500 transition-colors"
                 >
                   <div className="flex items-center gap-3">

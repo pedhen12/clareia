@@ -1,19 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CATEGORIAS_INFO, concursosData, type CategoriaConcurso } from "@/lib/concursos-data";
+import { BreadcrumbNav } from "@/components/BreadcrumbNav";
+import { saveLastConcursoVideo } from "@/lib/concurso-recent";
 
 export default function VideoaulaPage() {
   const params = useParams();
+  const pathname = usePathname();
   const categoria = params.categoria as CategoriaConcurso;
   const materia = decodeURIComponent(params.materia as string).replace(/-/g, ' ');
   const videoId = params.id as string;
   
   const [concluido, setConcluido] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+  const [shareHint, setShareHint] = useState<"idle" | "shared">("idle");
   
-  const video = concursosData.find((item) => item.id === videoId);
+  const video = concursosData.find(
+    (item) =>
+      item.id === videoId &&
+      item.categoria === categoria &&
+      item.tipo === "videoaula"
+  );
   const info = CATEGORIAS_INFO[categoria];
 
   useEffect(() => {
@@ -23,6 +33,15 @@ export default function VideoaulaPage() {
       setConcluido(status === 'concluido');
     }
   }, [categoria, materia, videoId]);
+
+  useEffect(() => {
+    if (!video || typeof window === "undefined") return;
+    saveLastConcursoVideo({
+      href: pathname || window.location.pathname,
+      title: video.titulo,
+      savedAt: Date.now(),
+    });
+  }, [video, pathname, videoId]);
 
   const marcarConcluido = () => {
     if (typeof window !== 'undefined') {
@@ -50,22 +69,85 @@ export default function VideoaulaPage() {
     );
   }
 
+  const materiaLabel = video.materia;
+
+  const shareVideo = async () => {
+    if (typeof window === "undefined") return;
+    const nav = navigator;
+    if (!nav.share) return;
+    const url = window.location.href;
+    try {
+      await nav.share({
+        title: `${video.titulo} — Clareia`,
+        text: video.descricao ?? "",
+        url,
+      });
+      setShareHint("shared");
+      setTimeout(() => setShareHint("idle"), 2000);
+    } catch {
+      /* cancelado */
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-900 text-white">
+      <BreadcrumbNav
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Concursos", href: "/concursos" },
+          { label: info?.nome ?? categoria, href: `/concursos/${categoria}` },
+          {
+            label: materiaLabel,
+            href: `/concursos/${categoria}/${params.materia}`,
+          },
+          { label: video.titulo },
+        ]}
+      />
       <div className="max-w-5xl mx-auto px-4 py-8">
         <Link 
           href={`/concursos/${categoria}/${params.materia}`} 
           className="text-slate-400 hover:text-white mb-6 inline-block"
         >
-          ← Voltar para {materia}
+          ← Voltar para {materiaLabel}
         </Link>
 
         <div className="mb-6">
-          <div className="flex items-center gap-3 mb-3">
-            <span className="text-3xl">{info?.icon}</span>
-            <div>
-              <h1 className="text-3xl font-bold">{video.titulo}</h1>
-              <p className="text-slate-400">{info?.nome} • {materia}</p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="text-3xl shrink-0">{info?.icon}</span>
+              <div className="min-w-0">
+                <h1 className="text-3xl font-bold">{video.titulo}</h1>
+                <p className="text-slate-400">{info?.nome} • {materiaLabel}</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={async () => {
+                  if (typeof window === "undefined") return;
+                  const url = `${window.location.origin}${pathname}`;
+                  try {
+                    await navigator.clipboard.writeText(url);
+                    setLinkCopied(true);
+                    setTimeout(() => setLinkCopied(false), 2000);
+                  } catch {
+                    prompt("Copie o link:", url);
+                  }
+                }}
+                className="rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-slate-200 transition hover:border-blue-500 hover:text-white"
+              >
+                {linkCopied ? "✓ Copiado!" : "🔗 Copiar link"}
+              </button>
+              {typeof navigator !== "undefined" &&
+                typeof navigator.share === "function" && (
+                  <button
+                    type="button"
+                    onClick={shareVideo}
+                    className="rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-slate-200 transition hover:border-emerald-500 hover:text-white"
+                  >
+                    {shareHint === "shared" ? "✓ Enviado!" : "📤 Compartilhar"}
+                  </button>
+                )}
             </div>
           </div>
         </div>
@@ -136,7 +218,7 @@ export default function VideoaulaPage() {
               .filter(
                 (item) =>
                   item.categoria === categoria &&
-                  item.materia === materia &&
+                  item.materia === video.materia &&
                   item.tipo === 'videoaula' &&
                   item.id !== videoId
               )

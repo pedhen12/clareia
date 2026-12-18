@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { CATEGORIAS_INFO, type CategoriaConcurso } from "@/lib/concursos-data";
 import { useEffect, useState } from "react";
+import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 
 export default function CategoriaPage() {
   const params = useParams();
@@ -45,6 +46,13 @@ export default function CategoriaPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white">
+      <BreadcrumbNav
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Concursos", href: "/concursos" },
+          { label: info.nome },
+        ]}
+      />
       <div className="max-w-7xl mx-auto px-4 py-12">
         {/* Header */}
         <div className="mb-8">

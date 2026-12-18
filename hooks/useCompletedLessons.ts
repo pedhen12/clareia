@@ -55,7 +55,10 @@ export function useCompletedLessons() {
   }, [user, isAuthenticated]);
 
   // Mark lesson as completed
-  const completeLesson = async (lessonId: string) => {
+  const completeLesson = async (
+    lessonId: string,
+    meta?: { subject?: string; grade?: string }
+  ): Promise<{ success: boolean; alreadyCompleted?: boolean; error?: string }> => {
     if (!isAuthenticated || !user) {
       // Update localStorage
       const progress = JSON.parse(localStorage.getItem("user_progress") || "{}");
@@ -81,6 +84,8 @@ export function useCompletedLessons() {
         .insert({
           user_id: user.id,
           lesson_id: lessonId,
+          subject: meta?.subject ?? null,
+          grade: meta?.grade ?? null,
         });
 
       if (error) throw error;
@@ -88,16 +93,18 @@ export function useCompletedLessons() {
       // Update local state
       setCompletedLessons(prev => [...prev, lessonId]);
 
-      // Register study day
+      // Register study day (ignora se o dia já foi registrado)
       const today = new Date().toISOString().split('T')[0];
-      await supabase
+      const { error: studyDayError } = await supabase
         .from('study_days')
-        .insert({
-          user_id: user.id,
-          date: today,
-        })
-        .select()
-        .maybeSingle(); // Ignore if already exists
+        .upsert(
+          { user_id: user.id, study_date: today },
+          { onConflict: 'user_id,study_date', ignoreDuplicates: true }
+        );
+
+      if (studyDayError) {
+        console.error('Error registering study day:', studyDayError);
+      }
 
       // Update points in profile
       const { data: currentProfile } = await supabase

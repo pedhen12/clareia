@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { lessonPath } from "@/lib/paths";
 
 type Note = {
   lessonId: string;
@@ -121,7 +122,7 @@ export default function AnotacoesPage() {
               <div className="flex items-start justify-between mb-3">
                 <div className="flex-1">
                   <Link
-                    href={`/subjects/${note.subject}/${note.grade}/${note.lessonId}`}
+                    href={lessonPath(note.subject, note.grade, note.lessonId)}
                     className="text-lg font-bold text-white hover:text-blue-400 transition-colors"
                   >
                     {note.lessonTitle}
@@ -129,7 +130,7 @@ export default function AnotacoesPage() {
                   <div className="flex items-center gap-2 text-xs text-slate-500 mt-1">
                     <span className="capitalize">{note.subject}</span>
                     <span>•</span>
-                    <span>{note.grade}º ano</span>
+                    <span>{note.grade}</span>
                     <span>•</span>
                     <span>
                       {new Date(note.timestamp).toLocaleDateString("pt-BR")}
