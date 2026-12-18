@@ -44,7 +44,10 @@
   `AuthButton.tsx`) → warning `Multiple GoTrueClient instances`. Unificar.
 - **Páginas internas no visual antigo**: `/concursos`, `/chat`, `/perfil`,
   `/quiz`, `/ranking`, rodapé.
-- **Next 14.2.35** tem CVE; upgrade para 15/16 é breaking (2 vulns restantes).
+- **Next 14.2.35** tem CVE; upgrade para 15/16 é breaking. `npm audit` local
+  acusa 2, mas o Dependabot no GitHub acusa **36 (3 críticas, 13 altas)** —
+  contagens divergem porque ele inclui dependências transitivas de dev. Conferir
+  antes de decidir o escopo do upgrade.
 - Projeto Supabase antigo `woxalysjzshbdrilifsh` ("clareia", 18/03) pausado e sem
   uso — pode ser deletado.
 - PR #1 (draft, gerado pelo Copilot em março) aberto, provavelmente obsoleto.
