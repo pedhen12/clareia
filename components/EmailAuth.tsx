@@ -1,13 +1,11 @@
 "use client";
 
 import { createClient } from '@supabase/supabase-js';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase-env';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 export default function EmailAuth() {
   const [isLogin, setIsLogin] = useState(true);

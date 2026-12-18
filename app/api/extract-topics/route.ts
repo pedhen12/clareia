@@ -1,12 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Groq from 'groq-sdk';
 
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-});
+// Criado sob demanda: no build (sem GROQ_API_KEY) não deve explodir.
+function getGroq() {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) return null;
+  return new Groq({ apiKey });
+}
 
 export async function POST(req: NextRequest) {
   try {
+    const groq = getGroq();
+    if (!groq) {
+      return NextResponse.json(
+        { error: 'Tutor de IA não configurado neste ambiente' },
+        { status: 503 }
+      );
+    }
+
     const { text, subject, grade } = await req.json();
 
     if (!text) {
