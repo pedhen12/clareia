@@ -1,5 +1,6 @@
 "use client";
 
+import { Flame, Star } from "lucide-react";
 import { useProgress } from "@/hooks/useProgress";
 
 export function ProgressBar() {
@@ -7,25 +8,32 @@ export function ProgressBar() {
 
   if (!isLoaded) {
     return (
-      <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 flex items-center justify-between">
-        <div className="animate-pulse">
-          <p className="text-slate-400 text-sm">Seu Progresso</p>
-          <p className="text-white font-bold">Carregando...</p>
+      <div className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-slate-900/50 p-4">
+        <div className="animate-pulse space-y-2">
+          <div className="h-3 w-24 rounded bg-white/[0.06]" />
+          <div className="h-4 w-40 rounded bg-white/[0.08]" />
         </div>
-        <div className="text-3xl">⭐</div>
+        <div className="h-10 w-10 rounded-lg bg-white/[0.06]" />
       </div>
     );
   }
 
   return (
-    <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 flex items-center justify-between">
-      <div>
-        <p className="text-slate-400 text-sm">Seu Progresso</p>
-        <p className="text-white font-bold">
-          {progress.completedLessons.length} aulas concluídas • {progress.points} pontos
+    <div className="flex items-center gap-4 rounded-xl border border-white/[0.07] bg-slate-900/50 p-4">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] text-amber-300">
+        <Star className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs uppercase tracking-wider text-slate-500">Seu progresso</p>
+        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-white">
+          <span>{progress.completedLessons.length} aulas concluídas</span>
+          <span className="text-slate-600">·</span>
+          <span className="inline-flex items-center gap-1 text-amber-300">
+            <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+            {progress.points} pontos
+          </span>
         </p>
       </div>
-      <div className="text-3xl">⭐</div>
     </div>
   );
 }

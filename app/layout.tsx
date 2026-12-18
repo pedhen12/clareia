@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { ClientShell } from "@/components/ClientShell";
 import { SUBJECT_INFO, SUBJECT_ORDER } from "@/lib/subject-meta";
+import { SubjectIcon } from "@/components/SubjectIcon";
 import { getPublicSiteUrl } from "@/lib/site-url";
 
 const siteUrl = getPublicSiteUrl();
@@ -124,7 +125,8 @@ export default function RootLayout({
                             href={`/subjects/${key}`}
                             className="hover:text-blue-400 transition-colors"
                           >
-                            {s.icon} {s.name}
+                            <SubjectIcon subject={key} className="mr-2 inline h-4 w-4 align-[-2px]" />
+                            {s.name}
                           </a>
                         </li>
                       );

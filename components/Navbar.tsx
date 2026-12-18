@@ -3,8 +3,30 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import {
+  BookOpen,
+  Bot,
+  ChevronRight,
+  GraduationCap,
+  Menu,
+  MessageCircle,
+  Moon,
+  Search,
+  Sparkles,
+  Sun,
+  User,
+  X,
+} from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { UserMenu } from '@/components/AuthButton';
+
+const LINKS = [
+  { href: '/subjects', label: 'Matérias', icon: BookOpen },
+  { href: '/concursos', label: 'Concursos', icon: GraduationCap },
+  { href: '/tutor', label: 'Tutor IA', icon: Bot },
+  { href: '/chat', label: 'Chat', icon: MessageCircle },
+  { href: '/perfil', label: 'Perfil', icon: User },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,7 +35,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const { user, isAuthenticated, loading } = useAuth();
 
-  // Load theme on mount
   useEffect(() => {
     setMounted(true);
     if (typeof window !== 'undefined') {
@@ -24,9 +45,13 @@ export default function Navbar() {
     }
   }, []);
 
+  // Fecha o menu mobile ao trocar de rota
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
   const toggleTheme = () => {
     if (typeof window === 'undefined') return;
-    
     const newTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(newTheme);
     localStorage.setItem('theme', newTheme);
@@ -34,216 +59,158 @@ export default function Navbar() {
     document.documentElement.classList.add(newTheme);
   };
 
-  const isActive = (href: string) => {
-    if (href === '/') return pathname === '/';
-    return pathname.startsWith(href);
-  };
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
 
-  const getLinkClasses = (href: string) => {
-    const baseClasses = "text-slate-300 hover:text-white transition-colors font-medium";
-    const activeClasses = "text-blue-400 border-b-2 border-blue-400";
-    return isActive(href) ? `${baseClasses} ${activeClasses}` : baseClasses;
-  };
+  const linkClass = (href: string) =>
+    [
+      'rounded-full px-3.5 py-2 text-sm transition-colors',
+      isActive(href)
+        ? 'bg-white/[0.07] text-white'
+        : 'text-slate-400 hover:bg-white/[0.04] hover:text-white',
+    ].join(' ');
 
   return (
-    <nav className="bg-slate-950 border-b border-slate-700 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 text-2xl font-bold text-white hover:text-blue-400 transition-colors">
-          ✨ Clareia
+    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-slate-950/80 backdrop-blur-xl">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg shadow-blue-900/30">
+            <Sparkles className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+          </span>
+          <span className="text-[17px] font-semibold tracking-tight text-white transition-colors group-hover:text-blue-200">
+            Clareia
+          </span>
         </Link>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-6">
-          <Link href="/" className={getLinkClasses("/")}>
-            Home
-          </Link>
-          <Link href="/subjects" className={getLinkClasses("/subjects")}>
-            Matérias
-          </Link>
-          <Link href="/concursos" className={getLinkClasses("/concursos")}>
-            🎓 Concursos
-          </Link>
-          <Link href="/search" className={`${getLinkClasses("/search")} inline-flex items-center gap-2`}>
-            <span>🔍 Buscar</span>
-            <kbd className="hidden rounded border border-slate-600 bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-normal text-slate-400 lg:inline">
+        {/* Desktop */}
+        <div className="hidden items-center gap-1 md:flex">
+          {LINKS.map(({ href, label }) => (
+            <Link key={href} href={href} className={linkClass(href)}>
+              {label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="hidden items-center gap-2 md:flex">
+          <Link
+            href="/search"
+            className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] py-2 pl-3 pr-2.5 text-sm text-slate-400 transition-colors hover:border-white/20 hover:text-white"
+            aria-label="Buscar aulas"
+          >
+            <Search className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            <span className="hidden lg:inline">Buscar</span>
+            <kbd className="hidden rounded border border-white/10 bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] leading-4 text-slate-500 lg:inline">
               ⌘K
             </kbd>
           </Link>
-          <Link href="/tutor" className={getLinkClasses("/tutor")}>
-            🤖 IA
-          </Link>
-          <Link href="/chat" className={getLinkClasses("/chat")}>
-            💬 Chat
-          </Link>
-          <Link href="/perfil" className={getLinkClasses("/perfil")}>
-            👤 Perfil
-          </Link>
-          
-          {/* Theme Toggle */}
+
           {mounted && (
-            <button 
+            <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-slate-400 hover:text-white transition-colors text-xl"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-white"
               title={theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
+              aria-label={theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
             >
-              {theme === 'dark' ? '☀️' : '🌙'}
+              {theme === 'dark' ? (
+                <Sun className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+              ) : (
+                <Moon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+              )}
             </button>
           )}
-          
-          {/* Auth-based menu */}
-          {!loading && (
-            <>
-              {isAuthenticated && user ? (
-                <UserMenu user={{
+
+          {!loading &&
+            (isAuthenticated && user ? (
+              <UserMenu
+                user={{
                   email: user.email,
                   name: user.user_metadata?.name || user.email?.split('@')[0],
-                  avatar_url: user.user_metadata?.avatar_url
-                }} />
-              ) : (
-                <Link href="/login" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
-                  Entrar
-                </Link>
-              )}
-            </>
-          )}
+                  avatar_url: user.user_metadata?.avatar_url,
+                }}
+              />
+            ) : (
+              <Link
+                href="/login"
+                className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+              >
+                Entrar
+              </Link>
+            ))}
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile trigger */}
         <button
-          className="md:hidden p-2 rounded-lg hover:bg-slate-800 transition-colors"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white md:hidden"
+          onClick={() => setIsOpen((v) => !v)}
+          aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={isOpen}
         >
-          <svg
-            className="w-6 h-6 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 6h16M4 12h16M4 18h16"
-            />
-          </svg>
+          {isOpen ? (
+            <X className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+          )}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile sheet */}
       {isOpen && (
-        <div className="md:hidden bg-slate-900 border-t border-slate-700 py-4 px-4">
-          <div className="grid grid-cols-2 gap-3">
-            <Link
-              href="/"
-              className={`flex flex-col items-center gap-2 p-4 rounded-lg transition-colors ${
-                isActive("/")
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              <span className="text-2xl">🏠</span>
-              <span className="text-sm font-medium">Home</span>
-            </Link>
-            <Link
-              href="/subjects"
-              className={`flex flex-col items-center gap-2 p-4 rounded-lg transition-colors ${
-                isActive("/subjects")
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              <span className="text-2xl">📚</span>
-              <span className="text-sm font-medium">Matérias</span>
-            </Link>
-            <Link
-              href="/concursos"
-              className={`flex flex-col items-center gap-2 p-4 rounded-lg transition-colors ${
-                isActive("/concursos")
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              <span className="text-2xl">🎓</span>
-              <span className="text-sm font-medium">Concursos</span>
-            </Link>
+        <div className="border-t border-white/[0.06] bg-slate-950 px-3 pb-4 pt-2 md:hidden">
+          <div className="flex flex-col">
+            {LINKS.map(({ href, label, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className={`flex items-center justify-between rounded-xl px-3 py-3 text-sm transition-colors ${
+                  isActive(href)
+                    ? 'bg-white/[0.07] text-white'
+                    : 'text-slate-300 hover:bg-white/[0.04]'
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <Icon className="h-[18px] w-[18px] text-slate-500" strokeWidth={1.75} aria-hidden="true" />
+                  {label}
+                </span>
+                <ChevronRight className="h-4 w-4 text-slate-600" aria-hidden="true" />
+              </Link>
+            ))}
             <Link
               href="/search"
-              className={`flex flex-col items-center gap-2 p-4 rounded-lg transition-colors ${
-                isActive("/search")
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-              }`}
-              onClick={() => setIsOpen(false)}
+              className="flex items-center justify-between rounded-xl px-3 py-3 text-sm text-slate-300 transition-colors hover:bg-white/[0.04]"
             >
-              <span className="text-2xl">🔍</span>
-              <span className="text-sm font-medium">Buscar</span>
+              <span className="flex items-center gap-3">
+                <Search className="h-[18px] w-[18px] text-slate-500" strokeWidth={1.75} aria-hidden="true" />
+                Buscar
+              </span>
+              <ChevronRight className="h-4 w-4 text-slate-600" aria-hidden="true" />
             </Link>
-            <Link
-              href="/tutor"
-              className={`flex flex-col items-center gap-2 p-4 rounded-lg transition-colors ${
-                isActive("/tutor")
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              <span className="text-2xl">🤖</span>
-              <span className="text-sm font-medium">IA</span>
-            </Link>
-            <Link
-              href="/chat"
-              className={`flex flex-col items-center gap-2 p-4 rounded-lg transition-colors ${
-                isActive("/chat")
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              <span className="text-2xl">💬</span>
-              <span className="text-sm font-medium">Chat</span>
-            </Link>
-            <Link
-              href="/upload-pdf"
-              className={`flex flex-col items-center gap-2 p-4 rounded-lg transition-colors ${
-                isActive("/upload-pdf")
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              <span className="text-2xl">📄</span>
-              <span className="text-sm font-medium">PDF</span>
-            </Link>
-            <Link
-              href="/perfil"
-              className={`flex flex-col items-center gap-2 p-4 rounded-lg transition-colors ${
-                isActive("/perfil")
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-              }`}
-              onClick={() => setIsOpen(false)}
-            >
-              <span className="text-2xl">👤</span>
-              <span className="text-sm font-medium">Perfil</span>
-            </Link>
-            
+          </div>
+
+          <div className="mt-3 flex items-center gap-2">
+            {mounted && (
+              <button
+                onClick={toggleTheme}
+                className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl border border-white/[0.08] text-sm text-slate-300"
+              >
+                {theme === 'dark' ? (
+                  <Sun className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Moon className="h-4 w-4" aria-hidden="true" />
+                )}
+                {theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
+              </button>
+            )}
             {!loading && !isAuthenticated && (
               <Link
                 href="/login"
-                className="flex flex-col items-center gap-2 p-4 rounded-lg transition-colors bg-blue-600 text-white hover:bg-blue-700"
-                onClick={() => setIsOpen(false)}
+                className="flex h-10 flex-1 items-center justify-center rounded-xl bg-blue-600 text-sm font-semibold text-white"
               >
-                <span className="text-2xl">🔐</span>
-                <span className="text-sm font-medium">Entrar</span>
+                Entrar
               </Link>
             )}
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

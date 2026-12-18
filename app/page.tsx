@@ -3,11 +3,26 @@
 import Link from "next/link";
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import {
+  ArrowRight,
+  BookOpen,
+  Bot,
+  GraduationCap,
+  MessageCircle,
+  Play,
+  Search,
+  Shuffle,
+  Sparkles,
+  Star,
+  Target,
+  Video,
+} from "lucide-react";
 import { ProgressBar } from "@/components/ProgressBar";
+import { SubjectIcon } from "@/components/SubjectIcon";
 import { useProfile } from "@/hooks/useProfile";
 import { useCompletedLessons } from "@/hooks/useCompletedLessons";
 import { data } from "@/lib/data";
-import { SUBJECT_INFO, SUBJECT_ORDER } from "@/lib/subject-meta";
+import { SUBJECT_INFO, SUBJECT_ORDER, SUBJECT_TINT } from "@/lib/subject-meta";
 import { pickRandomLessonPath } from "@/lib/random-lesson";
 
 export default function Home() {
@@ -38,245 +53,268 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero Section with Gradient */}
-      <div className="relative bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 overflow-hidden">
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-400 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-400 rounded-full blur-3xl"></div>
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-white/[0.06]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_-10%,rgba(37,99,235,0.28),transparent_70%)]"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-20 sm:pt-28">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs font-medium text-slate-400">
+              <Sparkles className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
+              Ensino Fundamental · 6º ao 9º ano · 100% gratuito
+            </span>
+
+            <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+              Estudar ficou mais leve.
+            </h1>
+
+            <p className="mx-auto mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-slate-400">
+              Videoaulas curtas, quizzes que valem pontos e um tutor de IA para tirar
+              dúvidas na hora. Tudo em um lugar só, do jeito que você aprende.
+            </p>
+
+            <form
+              action="/search"
+              className="mx-auto mt-8 flex w-full max-w-xl items-center gap-2 rounded-2xl border border-white/[0.08] bg-slate-900/60 p-2 shadow-xl shadow-slate-950/40 backdrop-blur transition-colors focus-within:border-blue-500/50"
+            >
+              <Search className="ml-2 h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+              <input
+                type="search"
+                name="q"
+                placeholder="O que você quer aprender hoje?"
+                aria-label="Buscar aulas"
+                className="min-w-0 flex-1 bg-transparent py-2 text-[15px] text-white placeholder:text-slate-500 focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+              >
+                Buscar
+              </button>
+            </form>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-sm">
+              <Link
+                href="/subjects"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-slate-900 transition-colors hover:bg-slate-200"
+              >
+                Começar a estudar
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/tutor"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] px-5 py-3 font-semibold text-white transition-colors hover:border-white/25 hover:bg-white/[0.04]"
+              >
+                <Bot className="h-4 w-4" aria-hidden="true" />
+                Falar com o tutor
+              </Link>
+            </div>
+
+            <dl className="mx-auto mt-12 grid max-w-2xl grid-cols-2 gap-y-6 border-t border-white/[0.06] pt-8 sm:grid-cols-4">
+              {[
+                [`${totalLessons}`, "aulas"],
+                [`${subjects.length}`, "matérias"],
+                ["4", "séries"],
+                ["Grátis", "sempre"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <dt className="text-2xl font-semibold tracking-tight text-white">{value}</dt>
+                  <dd className="mt-0.5 text-xs uppercase tracking-wider text-slate-500">{label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
-        
-        <div className="relative max-w-7xl mx-auto px-4 py-24 sm:py-32 text-center">
-          <h1 className="text-5xl sm:text-6xl font-bold text-white mb-6 animate-fade-in">
-            Bem-vindo ao Clareia ✨
-          </h1>
-          <p className="text-xl sm:text-2xl text-blue-50 mb-12 max-w-3xl mx-auto">
-            Aprenda de forma interativa com aulas em vídeo, quizzes e um tutor de IA inteligente
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 py-12">
+        {profile?.name && (
+          <p className="mb-4 text-sm text-slate-400">
+            Olá, <span className="font-medium text-white">{profile.name}</span> — você já
+            concluiu {completedLessons.length}{" "}
+            {completedLessons.length === 1 ? "aula" : "aulas"}.
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        )}
+
+        {/* Progresso + continuar */}
+        <div className="grid gap-3 md:grid-cols-2">
+          <ProgressBar />
+          {lastLesson && (
+            <Link
+              href={lastLesson}
+              className="group flex items-center gap-4 rounded-xl border border-blue-500/25 bg-blue-500/[0.07] p-4 transition-colors hover:border-blue-400/50 hover:bg-blue-500/[0.12]"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
+                <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs text-blue-300/80">Continuar de onde parou</span>
+                <span className="mt-0.5 block truncate text-sm font-semibold text-white">
+                  {lastLessonTitle || "Última aula"}
+                </span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-blue-300 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+
+        {/* Matérias */}
+        <section className="mt-14">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-white">Matérias</h2>
+              <p className="mt-1 text-sm text-slate-400">
+                Escolha uma disciplina e comece pela sua série.
+              </p>
+            </div>
             <Link
               href="/subjects"
-              className="inline-block bg-white text-blue-600 font-bold py-4 px-8 rounded-lg hover:bg-blue-50 transition-all duration-300 shadow-lg hover:shadow-xl text-lg"
+              className="hidden shrink-0 items-center gap-1 text-sm font-medium text-slate-400 transition-colors hover:text-white sm:flex"
             >
-              🚀 Começar a Estudar
-            </Link>
-            <Link
-              href="/tutor"
-              className="inline-block bg-blue-700 text-white font-bold py-4 px-8 rounded-lg hover:bg-blue-800 transition-all duration-300 shadow-lg hover:shadow-xl text-lg border-2 border-white"
-            >
-              🤖 Falar com o Tutor
+              Ver todas
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      </div>
 
-      {/* Stats Bar */}
-      <div className="bg-slate-900 border-y border-slate-700">
-        <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div><p className="text-3xl font-bold text-blue-400">{totalLessons}+</p><p className="text-slate-400 text-sm">Aulas</p></div>
-          <div><p className="text-3xl font-bold text-green-400">{subjects.length}</p><p className="text-slate-400 text-sm">Matérias</p></div>
-          <div><p className="text-3xl font-bold text-purple-400">4</p><p className="text-slate-400 text-sm">Séries</p></div>
-          <div><p className="text-3xl font-bold text-yellow-400">24/7</p><p className="text-slate-400 text-sm">Tutor de IA</p></div>
-        </div>
-      </div>
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {subjects.map((subject) => {
+              const info = SUBJECT_INFO[subject];
+              const tint = SUBJECT_TINT[subject];
+              const count = data
+                .filter((block) => block.subject === subject)
+                .reduce((sum, block) => sum + block.lessons.length, 0);
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <ProgressBar />
-
-        <div className="mb-6 mt-2 grid gap-3 sm:grid-cols-2">
-          <Link
-            href="/search"
-            className="flex items-center justify-between gap-3 rounded-lg border border-slate-600 bg-slate-800/60 px-4 py-3 text-sm text-slate-300 transition hover:border-blue-500/50 hover:text-white"
-          >
-            <span>
-              <strong className="text-white">🔍 Busca rápida:</strong> ache qualquer aula por tema ou matéria. Atalhos{" "}
-              <kbd className="rounded border border-slate-600 bg-slate-900 px-1 font-mono text-[10px]">⌘K</kbd>
-              , <kbd className="rounded border border-slate-600 bg-slate-900 px-1 font-mono text-[10px]">/</kbd>{" "}
-              ou <kbd className="rounded border border-slate-600 bg-slate-900 px-1 font-mono text-[10px]">?</kbd>{" "}
-              (lista completa).
-            </span>
-            <span className="shrink-0 text-blue-400">→</span>
-          </Link>
-          <Link
-            href="/perfil#backup-local"
-            className="flex items-center justify-between gap-3 rounded-lg border border-slate-600 bg-slate-800/60 px-4 py-3 text-sm text-slate-300 transition hover:border-blue-500/50 hover:text-white"
-          >
-            <span>
-              <strong className="text-white">💾 Backup:</strong> salve seu progresso em um arquivo (JSON) no Perfil — útil ao trocar de aparelho.
-            </span>
-            <span className="shrink-0 text-blue-400">→</span>
-          </Link>
-        </div>
-
-        {surpriseHref && (
-          <Link
-            href={surpriseHref}
-            className="mb-8 mt-8 block rounded-xl border border-amber-500/40 bg-gradient-to-r from-amber-900/40 to-orange-900/40 p-6 transition hover:border-amber-400 hover:from-amber-800/50 hover:to-orange-800/50"
-          >
-            <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:justify-between sm:text-left">
-              <div>
-                <h3 className="text-xl font-bold text-white">🎲 Surpreenda-me</h3>
-                <p className="mt-1 text-sm text-amber-100/90">
-                  Abrir uma aula aleatória do Ensino Fundamental — descubra algo novo hoje.
-                </p>
-              </div>
-              <span className="shrink-0 text-2xl font-bold text-amber-300">→</span>
-            </div>
-          </Link>
-        )}
-
-        {/* Concursos CTA - Novo */}
-        <Link href="/concursos" className="block mb-8 mt-8">
-          <div className="bg-gradient-to-r from-yellow-600 via-purple-600 to-green-600 hover:from-yellow-700 hover:via-purple-700 hover:to-green-700 rounded-xl p-8 transition-all duration-300 shadow-2xl hover:shadow-3xl border border-yellow-500/50">
-            <div className="flex flex-col md:flex-row items-center gap-6">
-              <div className="text-7xl">🎓</div>
-              <div className="flex-1 text-center md:text-left">
-                <h3 className="text-3xl font-bold text-white mb-2">
-                  Preparação para Concursos & Vestibulares
-                </h3>
-                <p className="text-white/90 mb-4">
-                  Estude para ENEM, vestibulares e concursos públicos com videoaulas, questões e simulados
-                </p>
-                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                  <span className="bg-white/20 px-3 py-1 rounded-full text-sm text-white">📺 Videoaulas</span>
-                  <span className="bg-white/20 px-3 py-1 rounded-full text-sm text-white">📝 Questões</span>
-                  <span className="bg-white/20 px-3 py-1 rounded-full text-sm text-white">⏱️ Simulados</span>
-                  <span className="bg-white/20 px-3 py-1 rounded-full text-sm text-white">📄 Materiais</span>
-                </div>
-              </div>
-              <div className="text-white font-bold text-xl">→</div>
-            </div>
-          </div>
-        </Link>
-
-        {/* Chat CTA - Novo */}
-        <Link href="/chat" className="block mb-8">
-          <div className="bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 hover:from-purple-700 hover:via-blue-700 hover:to-pink-700 rounded-xl p-6 transition-all duration-300 shadow-xl hover:shadow-2xl border border-purple-500/50">
-            <div className="flex items-center gap-6">
-              <div className="text-6xl">💬</div>
-              <div className="flex-1">
-                <h3 className="text-2xl font-bold text-white mb-1">
-                  Chat da Comunidade
-                </h3>
-                <p className="text-white/90">
-                  Conecte-se com outros estudantes, tire dúvidas e compartilhe materiais em tempo real!
-                </p>
-              </div>
-              <div className="flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full">
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                <span className="text-sm text-white font-semibold">Online</span>
-              </div>
-            </div>
-          </div>
-        </Link>
-
-        {/* Personalized Greeting */}
-        {profile?.name && (
-          <div className="bg-gradient-to-r from-blue-900/50 to-purple-900/50 border border-blue-700/50 rounded-lg p-6 mb-8">
-            <h2 className="text-2xl font-bold text-white mb-2">
-              Olá, {profile.name}! 👋
-            </h2>
-            <p className="text-slate-300 mb-4">Continue estudando e alcance seus objetivos!</p>
-            <div className="flex flex-wrap gap-4 items-center">
-              <div className="bg-slate-800/50 px-4 py-2 rounded-lg">
-                <span className="text-slate-400 text-sm">Aulas concluídas: </span>
-                <span className="text-white font-bold">{completedLessons.length}</span>
-              </div>
-              <div className="bg-slate-800/50 px-4 py-2 rounded-lg">
-                <span className="text-slate-400 text-sm">Pontos: </span>
-                <span className="text-yellow-400 font-bold">{profile.points || 0}</span>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Continue Where You Left Off */}
-        {lastLesson && (
-          <Link href={lastLesson} className="block mb-8">
-            <div className="bg-blue-600 hover:bg-blue-700 border border-blue-500 rounded-lg p-6 transition-all duration-300 shadow-lg hover:shadow-xl">
-              <div className="flex items-center gap-4">
-                <div className="text-4xl">▶️</div>
-                <div className="flex-1">
-                  <p className="text-blue-100 text-sm mb-1">Continuar de onde parou</p>
-                  <h3 className="text-xl font-bold text-white">
-                    {lastLessonTitle} →
-                  </h3>
-                </div>
-              </div>
-            </div>
-          </Link>
-        )}
-        
-        <h2 className="text-3xl font-bold text-white mb-8 mt-8">Escolha uma Matéria</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {subjects.map((subject) => {
-            const info = SUBJECT_INFO[subject];
-            return (
-              <Link
-                key={subject}
-                href={`/subjects/${subject}`}
-                className="group block"
-              >
-                <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 transition-all duration-300 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 h-full">
-                  <div className="text-5xl mb-3">{info.icon}</div>
-                  <h2 className="text-xl font-bold text-white mb-2">
-                    {info.name}
-                  </h2>
-                  <p className="text-slate-400 flex-grow">{info.description}</p>
-                  <div className="mt-4 text-blue-400 group-hover:text-blue-300 transition-colors font-semibold">
-                    Explorar →
+              return (
+                <Link
+                  key={subject}
+                  href={`/subjects/${subject}`}
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-slate-900/50 p-5 transition-all hover:-translate-y-0.5 hover:border-white/[0.16] hover:bg-slate-900"
+                >
+                  <div className="flex items-start justify-between">
+                    <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${tint}`}>
+                      <SubjectIcon subject={subject} className="h-5 w-5" />
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-slate-600 transition-all group-hover:translate-x-0.5 group-hover:text-slate-300" aria-hidden="true" />
                   </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-
-        <div className="bg-slate-800 border border-slate-700 rounded-lg p-8 mb-8">
-          <h2 className="text-2xl font-bold text-white mb-6">Como Funciona?</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="flex flex-col items-start">
-              <div className="text-5xl mb-4 p-4 bg-slate-700 rounded-lg">📚</div>
-              <h3 className="font-bold text-white mb-2 text-lg">1. Escolha uma matéria</h3>
-              <p className="text-slate-400">
-                Selecione a disciplina e série que deseja estudar
-              </p>
-            </div>
-            <div className="flex flex-col items-start">
-              <div className="text-5xl mb-4 p-4 bg-slate-700 rounded-lg">🎥</div>
-              <h3 className="font-bold text-white mb-2 text-lg">2. Assista aulas</h3>
-              <p className="text-slate-400">
-                Aprenda com vídeos educacionais explicativos
-              </p>
-            </div>
-            <div className="flex flex-col items-start">
-              <div className="text-5xl mb-4 p-4 bg-slate-700 rounded-lg">⭐</div>
-              <h3 className="font-bold text-white mb-2 text-lg">3. Faça quizzes</h3>
-              <p className="text-slate-400">
-                Teste seu conhecimento e ganhe pontos
-              </p>
-            </div>
-            <div className="flex flex-col items-start">
-              <div className="text-5xl mb-4 p-4 bg-slate-700 rounded-lg">🤖</div>
-              <h3 className="font-bold text-white mb-2 text-lg">4. Use o Tutor de IA</h3>
-              <p className="text-slate-400">
-                Tire dúvidas instantaneamente com nossa IA especializada
-              </p>
-            </div>
+                  <h3 className="mt-4 text-base font-semibold text-white">{info.name}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-400">{info.description}</p>
+                  <p className="mt-4 text-xs text-slate-500">{count} aulas</p>
+                </Link>
+              );
+            })}
           </div>
-        </div>
+        </section>
 
-        <div className="bg-gradient-to-r from-blue-900/50 to-purple-900/50 border border-blue-700/50 rounded-lg p-8">
-          <h2 className="text-2xl font-bold text-white mb-4">Recursos Adicionais</h2>
-          <p className="text-slate-300 mb-6">Tem dúvidas? Nosso Tutor de IA está sempre disponível para ajudá-lo!</p>
+        {/* Concursos */}
+        <section className="mt-14">
           <Link
-            href="/tutor"
-            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-lg"
+            href="/concursos"
+            className="group relative block overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-blue-600/20 via-indigo-600/10 to-slate-900/0 p-6 transition-colors hover:border-white/[0.18] sm:p-8"
           >
-            🤖 Tutor de IA - Faça perguntas →
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
+                <GraduationCap className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                  Concursos e vestibulares
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                  ENEM, vestibulares e concursos públicos com videoaulas, questões e
+                  materiais de revisão.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {["Videoaulas", "Questões", "Simulados", "Materiais"].map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 text-xs text-slate-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <ArrowRight className="hidden h-6 w-6 shrink-0 text-slate-500 transition-all group-hover:translate-x-1 group-hover:text-white sm:block" aria-hidden="true" />
+            </div>
           </Link>
-        </div>
+        </section>
+
+        {/* Chat + surpreenda */}
+        <section className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Link
+            href="/chat"
+            className="group flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-slate-900/50 p-6 transition-colors hover:border-white/[0.16] hover:bg-slate-900"
+          >
+            <div className="flex items-start justify-between">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/10 text-violet-300">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-300">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                Online
+              </span>
+            </div>
+            <div className="mt-6">
+              <h2 className="text-base font-semibold text-white">Chat da comunidade</h2>
+              <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                Tire dúvidas com outros estudantes e compartilhe materiais.
+              </p>
+            </div>
+          </Link>
+
+          {surpriseHref ? (
+            <Link
+              href={surpriseHref}
+              className="group flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-slate-900/50 p-6 transition-colors hover:border-white/[0.16] hover:bg-slate-900"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 text-amber-300">
+                <Shuffle className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="mt-6">
+                <h2 className="text-base font-semibold text-white">Surpreenda-me</h2>
+                <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                  Abra uma aula aleatória e descubra um assunto novo hoje.
+                </p>
+              </div>
+            </Link>
+          ) : (
+            <div className="rounded-2xl border border-white/[0.07] bg-slate-900/50 p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 text-amber-300">
+                <Shuffle className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h2 className="mt-6 text-base font-semibold text-white">Surpreenda-me</h2>
+              <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                Carregando uma sugestão…
+              </p>
+            </div>
+          )}
+        </section>
+
+        {/* Como funciona */}
+        <section className="mt-14 rounded-2xl border border-white/[0.07] bg-slate-900/40 p-6 sm:p-8">
+          <div className="flex items-center gap-2">
+            <Target className="h-5 w-5 text-blue-400" aria-hidden="true" />
+            <h2 className="text-xl font-semibold tracking-tight text-white">Como funciona</h2>
+          </div>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: BookOpen, title: "Escolha a matéria", text: "Selecione a disciplina e a série que você está cursando." },
+              { icon: Video, title: "Assista a aula", text: "Vídeos curtos, direto ao ponto, sem enrolação." },
+              { icon: Star, title: "Faça o quiz", text: "Responda as questões e acumule pontos a cada acerto." },
+              { icon: Bot, title: "Pergunte à IA", text: "Ficou com dúvida? O tutor responde na hora." },
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title}>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h3 className="mt-3 text-sm font-semibold text-white">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-slate-400">{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </>
   );

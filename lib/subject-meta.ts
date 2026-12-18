@@ -56,3 +56,13 @@ export const SUBJECT_GRADIENT: Record<Subject, string> = {
   ciencias: "from-teal-600 to-cyan-700",
   ingles: "from-purple-600 to-purple-700",
 };
+
+/** Cor de destaque (fundo suave + texto) usada nos cards e ícones. */
+export const SUBJECT_TINT: Record<Subject, string> = {
+  matematica: "bg-blue-500/10 text-blue-300",
+  portugues: "bg-emerald-500/10 text-emerald-300",
+  historia: "bg-amber-500/10 text-amber-300",
+  geografia: "bg-teal-500/10 text-teal-300",
+  ciencias: "bg-cyan-500/10 text-cyan-300",
+  ingles: "bg-violet-500/10 text-violet-300",
+};
