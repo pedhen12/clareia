@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BookOpen, Bot, GraduationCap, MessageCircle, Play, Search, Shuffle, Sparkles, Star, Target, Video } from "lucide-react";
+import { ArrowRight, BookOpen, Bot, GraduationCap, MessageCircle, Play, Search, Shuffle, Sparkles, Target, Video } from "lucide-react";
 import { ProgressBar } from "@/components/ProgressBar";
 import { SubjectIcon } from "@/components/SubjectIcon";
 import { useProfile } from "@/hooks/useProfile";

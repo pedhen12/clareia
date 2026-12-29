@@ -44,7 +44,7 @@ export default function SubjectPage() {
         <div className="relative max-w-7xl mx-auto px-4 py-12">
           <div className="flex items-start gap-4">
             <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.04] ${tint}`}>
-              <SubjectIcon subject={subject} className="h-7 w-7" aria-hidden="true" />
+              <SubjectIcon subject={subject as Subject} className="h-7 w-7" aria-hidden="true" />
             </span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Matéria</p>

@@ -46,7 +46,7 @@ export default function GradeLessonsPage() {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between mb-8">
           <div className="flex items-start gap-4">
             <span className={`mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.04] ${tint}`}>
-              <SubjectIcon subject={subject} className="h-6 w-6" aria-hidden="true" />
+              <SubjectIcon subject={subject as Subject} className="h-6 w-6" aria-hidden="true" />
             </span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">{info?.name ?? subject}</p>

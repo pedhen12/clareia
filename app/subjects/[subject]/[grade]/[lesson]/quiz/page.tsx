@@ -34,9 +34,8 @@ export default function QuizPage() {
   useEffect(() => {
     if (showResults && lesson && quizzes.length > 0 && !savedRef.current) {
       savedRef.current = true;
-      const points = score * 10;
       const quizId = `${subject}-${grade}-${lessonId}`;
-      saveQuizAttempt(quizId, lesson.title, subject, grade, score, quizzes.length, points);
+      void saveQuizAttempt(quizId, score, quizzes.length);
     }
   }, [showResults, score, lesson, quizzes.length, subject, grade, lessonId, saveQuizAttempt]);
 
@@ -74,7 +73,11 @@ export default function QuizPage() {
     const selected = selectedAnswers[currentQuestionIndex];
     const isCorrect = selected === currentQuiz.correctAnswer;
     setFeedback({ show: true, isCorrect });
-    setConfirmedAnswers((prev) => new Set([...prev, currentQuestionIndex]));
+    setConfirmedAnswers((prev) => {
+      const next = new Set(prev);
+      next.add(currentQuestionIndex);
+      return next;
+    });
     if (isCorrect) setScore((s) => s + 1);
 
     window.setTimeout(() => {
