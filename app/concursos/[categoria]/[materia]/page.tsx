@@ -8,13 +8,11 @@ import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 export default function MateriaPage() {
   const params = useParams();
   const categoria = params.categoria as CategoriaConcurso;
-  const materia = decodeURIComponent(params.materia as string).replace(/-/g, ' ');
-  
+  const materia = decodeURIComponent(params.materia as string).replace(/-/g, " ");
+
   const info = CATEGORIAS_INFO[categoria];
   const videoaulas = concursosData.filter(
-    (item) => item.categoria === categoria && 
-              item.materia.toLowerCase() === materia.toLowerCase() &&
-              item.tipo === 'videoaula'
+    (item) => item.categoria === categoria && item.materia.toLowerCase() === materia.toLowerCase() && item.tipo === "videoaula"
   );
 
   return (
@@ -28,48 +26,53 @@ export default function MateriaPage() {
         ]}
       />
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <Link href={`/concursos/${categoria}`} className="text-slate-400 hover:text-white mb-4 inline-block">
-          ← Voltar
+        <Link href={`/concursos/${categoria}`} className="text-slate-400 hover:text-white mb-6 inline-block">
+          ← Voltar para {info?.nome ?? categoria}
         </Link>
-        
-        <h1 className="text-4xl font-bold mb-2">{info?.icon} {materia}</h1>
-        <p className="text-slate-400 mb-8">{info?.nome}</p>
 
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold mb-2">{materia}</h1>
+          <p className="text-slate-400">{info?.nome}</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+            <h3 className="text-lg font-bold mb-2">📹 Videoaulas</h3>
+            <p className="text-3xl font-bold text-blue-400">{videoaulas.length}</p>
+            <p className="text-sm text-slate-400 mt-1">disponíveis</p>
+          </div>
+          <Link href={`/concursos/${categoria}/${params.materia}/questoes`} className="bg-slate-800 border border-slate-700 rounded-lg p-6 hover:border-green-500 transition-all">
+            <h3 className="text-lg font-bold mb-2">📝 Questões</h3>
+            <p className="text-sm text-slate-400">Em breve →</p>
+          </Link>
+          <Link href={`/concursos/${categoria}/${params.materia}/simulado`} className="bg-slate-800 border border-slate-700 rounded-lg p-6 hover:border-purple-500 transition-all">
+            <h3 className="text-lg font-bold mb-2">📊 Simulado</h3>
+            <p className="text-sm text-slate-400">Em breve →</p>
+          </Link>
+        </div>
+
+        <h2 className="text-2xl font-bold mb-4">Videoaulas</h2>
         {videoaulas.length === 0 ? (
-          <div className="rounded-xl border border-slate-700 bg-slate-800/60 px-6 py-12 text-center">
-            <p className="text-lg text-slate-300">
-              Ainda não há videoaulas cadastradas nesta matéria.
-            </p>
-            <p className="mt-2 text-sm text-slate-500">
-              Volte em breve ou explore outra matéria na mesma categoria.
-            </p>
-            <Link
-              href={`/concursos/${categoria}`}
-              className="mt-6 inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500"
-            >
-              ← Ver outras matérias
-            </Link>
+          <div className="bg-slate-800 border border-slate-700 rounded-lg p-8 text-center text-slate-400">
+            Nenhuma videoaula cadastrada ainda para esta matéria.
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {videoaulas.map((video) => (
-              <Link
-                key={video.id}
-                href={`/concursos/${categoria}/${params.materia}/${video.id}`}
-                className="block bg-slate-800 rounded-lg p-6 border border-slate-700 hover:border-blue-500 transition-all"
-              >
-                <div className="flex gap-4 items-start">
-                  <div className="flex-shrink-0 w-40 h-24 bg-slate-700 rounded-lg flex items-center justify-center">
-                    <img 
+              <Link key={video.id} href={`/concursos/${categoria}/${params.materia}/${video.id}`} className="bg-slate-800 border border-slate-700 rounded-lg overflow-hidden hover:border-blue-500 transition-all group">
+                <div className="flex gap-4 p-4">
+                  <div className="flex-shrink-0">
+                    <img
                       src={`https://img.youtube.com/vi/${video.videoId}/mqdefault.jpg`}
                       alt={video.titulo}
-                      className="w-full h-full object-cover rounded-lg"
+                      className="w-40 h-24 object-cover rounded bg-slate-700"
+                      loading="lazy"
                     />
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-bold mb-2">{video.titulo}</h3>
-                    <p className="text-slate-400 text-sm mb-2">{video.descricao}</p>
-                    <span className="text-xs bg-blue-600 px-2 py-1 rounded">📺 {video.duracao} min</span>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-xl font-bold mb-2 group-hover:text-blue-300 transition-colors">{video.titulo}</h3>
+                    <p className="text-slate-400 text-sm mb-2 line-clamp-2">{video.descricao}</p>
+                    <span className="text-xs bg-blue-600 px-2 py-1 rounded">⏱ {video.duracao} min</span>
                   </div>
                 </div>
               </Link>

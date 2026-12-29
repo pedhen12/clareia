@@ -2,108 +2,94 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { BookOpen, ChevronRight, Clock } from "lucide-react";
 import { data } from "@/lib/data";
 import type { Subject } from "@/lib/types";
-import { SUBJECT_GRADIENT, SUBJECT_INFO } from "@/lib/subject-meta";
+import { SUBJECT_INFO, SUBJECT_TINT } from "@/lib/subject-meta";
+import { SubjectIcon } from "@/components/SubjectIcon";
 import { subjectGradePath } from "@/lib/paths";
+import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 
-export default function SubjectsPage() {
+const grades = ["6º ano", "7º ano", "8º ano", "9º ano"] as const;
+
+export default function SubjectPage() {
   const params = useParams();
   const subject = params.subject as string;
-  const meta = SUBJECT_INFO[subject as Subject];
-  const info = meta
-    ? { ...meta, color: SUBJECT_GRADIENT[subject as Subject] }
-    : undefined;
+  const info = SUBJECT_INFO[subject as Subject];
+  const tint = SUBJECT_TINT[subject as Subject] ?? "text-slate-300";
 
-  const grades = ["6º ano", "7º ano", "8º ano", "9º ano"] as const;
-  const availableGrades = data
-    .filter((d) => d.subject === subject)
-    .map((d) => d.grade);
+  if (!info) {
+    return (
+      <div className="max-w-5xl mx-auto px-4 py-16">
+        <p className="text-slate-400">Matéria não encontrada.</p>
+        <Link href="/subjects" className="text-blue-400 hover:underline mt-4 inline-block">Voltar para matérias</Link>
+      </div>
+    );
+  }
+
+  const availableGrades = data.filter((d) => d.subject === subject).map((d) => d.grade);
 
   return (
-    <div>
-      {/* Breadcrumb Navigation */}
-      <div className="bg-slate-900 border-b border-slate-700">
-        <div className="max-w-7xl mx-auto px-4 py-3">
-          <nav className="flex items-center gap-2 text-sm text-slate-400">
-            <Link href="/" className="hover:text-blue-400 transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/subjects" className="hover:text-blue-400 transition-colors">
-              Matérias
-            </Link>
-            <span>/</span>
-            <span className="text-white">{info?.name}</span>
-          </nav>
-        </div>
-      </div>
+    <div className="min-h-screen bg-slate-950">
+      <BreadcrumbNav
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Matérias", href: "/subjects" },
+          { label: info.name },
+        ]}
+      />
 
-      {/* Colored Gradient Header Banner */}
-      <div className={`bg-gradient-to-r ${info?.color} relative overflow-hidden`}>
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl"></div>
-        </div>
-        
-        <div className="relative max-w-7xl mx-auto px-4 py-16">
-          <div className="flex items-start gap-6">
-            <div className="text-7xl">{info?.icon}</div>
+      <div className="relative overflow-hidden border-b border-white/[0.06]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_20%_-10%,rgba(59,130,246,0.18),transparent_70%)]" />
+        <div className="relative max-w-7xl mx-auto px-4 py-12">
+          <div className="flex items-start gap-4">
+            <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.04] ${tint}`}>
+              <SubjectIcon subject={subject} className="h-7 w-7" aria-hidden="true" />
+            </span>
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
-                {info?.name}
-              </h1>
-              <p className="text-lg text-white/90 max-w-2xl">
-                {info?.description}
-              </p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Matéria</p>
+              <h1 className="mt-1 text-3xl sm:text-4xl font-semibold tracking-tight text-white">{info.name}</h1>
+              <p className="mt-2 text-slate-400 max-w-2xl">{info.description}</p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <h2 className="text-3xl font-bold text-white mb-8">Escolha uma série para começar</h2>
+      <div className="max-w-7xl mx-auto px-4 py-10">
+        <div className="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-xl font-semibold text-white">Escolha sua série</h2>
+            <p className="text-sm text-slate-400 mt-1">Conteúdo organizado do 6º ao 9º ano.</p>
+          </div>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {grades.map((grade) => {
             const hasContent = availableGrades.includes(grade);
-            const lessonCount = data.find(d => d.subject === subject && d.grade === grade)?.lessons.length || 0;
-            return (
-              <Link
-                key={grade}
-                href={
-                  hasContent
-                    ? subjectGradePath(subject, grade)
-                    : "#"
-                }
-                className={hasContent ? "group block" : ""}
-              >
-                <div
-                  className={`border border-slate-700 rounded-lg p-8 text-center transition-all duration-300 ${
-                    hasContent
-                      ? "bg-slate-800 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 cursor-pointer"
-                      : "bg-slate-900 opacity-50 cursor-not-allowed"
-                  }`}
-                >
-                  <div className="text-5xl mb-4">📚</div>
-                  <h2 className="text-2xl font-bold text-white mb-2">
+            const lessonCount = data.find((d) => d.subject === subject && d.grade === grade)?.lessons.length || 0;
+            const card = (
+              <div className={`group relative rounded-2xl border p-6 transition-all ${hasContent ? "border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.04] hover:border-blue-500/40 hover:-translate-y-0.5" : "border-white/[0.05] bg-white/[0.01] opacity-60"}`}>
+                <div className="flex items-center justify-between gap-3">
+                  <span className={`inline-flex items-center justify-center rounded-lg px-2.5 py-1 text-xs font-semibold ${hasContent ? "bg-blue-500/15 text-blue-300 border border-blue-500/20" : "bg-slate-800 text-slate-400 border border-slate-700"}`}>
                     {grade}
-                  </h2>
-                  {hasContent ? (
-                    <p className="text-slate-400 mb-4">
-                      Clique para explorar as aulas
-                    </p>
-                  ) : (
-                    <p className="text-slate-500">Brevemente disponível</p>
-                  )}
-                  {hasContent && <p className="text-slate-500 text-sm mt-1">{lessonCount} aulas</p>}
-                  {hasContent && (
-                    <div className="text-blue-400 group-hover:text-blue-300 transition-colors">
-                      Iniciar →
-                    </div>
-                  )}
+                  </span>
+                  {hasContent && <ChevronRight className="h-4 w-4 text-slate-500 group-hover:text-blue-300 transition-colors" aria-hidden="true" />}
                 </div>
+                <p className={`mt-4 text-lg font-semibold ${hasContent ? "text-white" : "text-slate-400"}`}>
+                  {hasContent ? "Ver aulas" : "Em breve"}
+                </p>
+                <div className="mt-4 flex items-center gap-4 text-xs text-slate-500">
+                  <span className="inline-flex items-center gap-1.5"><BookOpen className="h-3.5 w-3.5" aria-hidden="true" />{lessonCount} aulas</span>
+                  {hasContent && <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" aria-hidden="true" />~{Math.max(1, Math.round(lessonCount * 12))} min</span>}
+                </div>
+              </div>
+            );
+            return hasContent ? (
+              <Link key={grade} href={subjectGradePath(subject, grade)} className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-2xl">
+                {card}
               </Link>
+            ) : (
+              <div key={grade}>{card}</div>
             );
           })}
         </div>

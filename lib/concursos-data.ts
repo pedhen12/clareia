@@ -67,7 +67,7 @@ export const CATEGORIAS_INFO = {
     descricao: "PM, Bombeiros, Professor e mais",
     icon: "🚔",
     cor: "from-blue-600 to-blue-700",
-    materias: ["Português", "Matemática", "Raciocínio Lógico", "Conhecimentos Específicos"],
+    materias: ["Português", "Matemática", "Raciocínio Lógico", "Informática", "Conhecimentos Específicos"],
   },
   municipal: {
     nome: "Concursos Municipais",
@@ -165,7 +165,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Trigonometria",
     tipo: "videoaula",
     descricao: "Seno, cosseno e tangente",
-    videoId: "J91pp9WL77s",
+    videoId: "nlJaRrB0nyg",
     duracao: 18,
   },
   {
@@ -302,7 +302,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Estatística Básica",
     tipo: "videoaula",
     descricao: "3-4 questões. Média, mediana, moda, desvio padrão.",
-    videoId: "-3z9VTnWZ4Q",
+    videoId: "2KjlM-5FVqA",
     duracao: 14,
   },
   // 🟢 PRIORIDADE BAIXA - Complementar (7-10 questões)
@@ -801,7 +801,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Problemas Matemáticos",
     tipo: "videoaula",
     descricao: "Resolução de problemas lógicos",
-    videoId: "fkGQ_0Ji2_o",
+    videoId: "1AMYB78UUoQ",
     duracao: 16,
   },
   {
@@ -1077,7 +1077,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Licitações",
     tipo: "videoaula",
     descricao: "Modalidades de licitação",
-    videoId: "3vjl1cEo07I",
+    videoId: "qXe73cK0lkU",
     duracao: 26,
   },
   
@@ -1183,7 +1183,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Word Avançado para Servidor Público",
     tipo: "videoaula",
     descricao: "Estilos, sumário automático e documentos longos.",
-    videoId: "d5WMTN76S1k",
+    videoId: "rOhf_jdjxsI",
     duracao: 18,
   },
   {
@@ -1354,7 +1354,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Vocabulary",
     tipo: "videoaula",
     descricao: "Vocabulário essencial",
-    videoId: "wnnJSJG1LSk",
+    videoId: "V-Ro66uMBX4",
     duracao: 14,
   },
   
@@ -1398,7 +1398,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Cartografia",
     tipo: "videoaula",
     descricao: "Mapas e coordenadas",
-    videoId: "3vjl1cEo07I",
+    videoId: "x0B7Wv6bCfU",
     duracao: 16,
   },
   {
@@ -1428,7 +1428,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Funções de 1º e 2º Grau",
     tipo: "videoaula",
     descricao: "Função afim, quadrática e leitura de gráficos (EsPCEx, AFA).",
-    videoId: "NPUPQ8VaZ8E",
+    videoId: "SPZqQ5qn3P0",
     duracao: 20,
   },
   {
@@ -1871,7 +1871,7 @@ export const concursosData: MaterialConcurso[] = [
     titulo: "Listening e Interpretação",
     tipo: "videoaula",
     descricao: "Estratégias para áudios e textos em provas.",
-    videoId: "1vEtlxjv7fk",
+    videoId: "ljU1D6xTVVc",
     duracao: 14,
   },
   
